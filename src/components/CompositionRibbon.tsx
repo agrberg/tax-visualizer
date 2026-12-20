@@ -39,15 +39,19 @@ export function CompositionRibbon({ result }: Props) {
   if (totalIncome <= 0) return null;
   const hasTax = totalTax > 0;
 
-  let inAcc = 0;
-  let taxAcc = 0;
-  const placed = compositionSegments(result).map((s) => {
-    const incomeShare = s.amount / totalIncome;
-    const taxShare = hasTax ? s.tax / totalTax : 0;
-    const seg = { ...s, incomeShare, taxShare, inLeft: inAcc, taxLeft: taxAcc };
-    inAcc += incomeShare;
-    taxAcc += taxShare;
-    return seg;
+  const shares = compositionSegments(result).map((s) => ({
+    ...s,
+    incomeShare: s.amount / totalIncome,
+    taxShare: hasTax ? s.tax / totalTax : 0,
+  }));
+  // Each segment starts where the previous ones end, so its left edge is the sum of the shares before it.
+  const placed = shares.map((s, i) => {
+    const before = shares.slice(0, i);
+    return {
+      ...s,
+      inLeft: before.reduce((sum, p) => sum + p.incomeShare, 0),
+      taxLeft: before.reduce((sum, p) => sum + p.taxShare, 0),
+    };
   });
   const active = placed.find((p) => p.key === hovered);
 

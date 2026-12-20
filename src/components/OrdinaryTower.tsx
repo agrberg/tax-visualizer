@@ -38,14 +38,15 @@ export function OrdinaryTower({ result }: Props) {
   const [hovered, setHovered] = useState<IncomeSource | null>(null);
 
   // Gross ordinary income, stacked by source (wages first). The deduction shields the bottom.
-  let base = 0;
-  const grossLayers = ORDINARY_SOURCES.map((source) => {
-    const amount = result.sourceBreakdown.find((b) => b.source === source)?.amount ?? 0;
-    const layer = { source, amount, base };
-    base += amount;
-    return layer;
-  }).filter((l) => l.amount > 0);
-  const grossOrdinary = base;
+  const sourceAmounts = ORDINARY_SOURCES.map((source) => ({
+    source,
+    amount: result.sourceBreakdown.find((b) => b.source === source)?.amount ?? 0,
+  }));
+  // Each layer sits on top of the ones before it, so its base is the sum of the amounts before it.
+  const grossLayers = sourceAmounts
+    .map((layer, i) => ({ ...layer, base: sourceAmounts.slice(0, i).reduce((sum, p) => sum + p.amount, 0) }))
+    .filter((l) => l.amount > 0);
+  const grossOrdinary = sourceAmounts.reduce((sum, p) => sum + p.amount, 0);
 
   const hoveredLayer = grossLayers.find((l) => l.source === hovered);
   const hoveredTax = result.sourceBreakdown.find((b) => b.source === hovered)?.tax ?? 0;
