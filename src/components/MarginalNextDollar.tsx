@@ -1,7 +1,7 @@
 import { Info } from 'lucide-react';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { marginalNextDollar } from '@/tax/marginal';
-import type { MarginalScenario, TaxResult } from '@/tax/types';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { marginalNextDollar } from '../tax/marginal';
+import type { MarginalScenario, TaxResult } from '../tax/types';
 
 const cents = (rate: number) => `${(rate * 100).toFixed(1)}¢`;
 // Surtax component rates need exact precision (e.g. Medicare 1.45¢), trailing zeros trimmed.

@@ -1,17 +1,17 @@
 import { useRef, useState } from 'react';
 import { FileUp, Upload, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Modal } from '@/components/ui/modal';
-import { MoneyInput } from '@/components/MoneyInput';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { SOURCE_META } from '@/tax/format';
-import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '@/tax/filingStatus';
-import { AVAILABLE_YEARS, taxTablesFor } from '@/tax/years';
-import { ALL_SOURCES, allowsNegativeAmount, type IncomeSource, type TaxInput } from '@/tax/types';
-import { parse1040 } from '@/import/parse1040';
-import { mergeParsedInput, type ParsedReturn } from '@/import/parsedReturn';
-import { DeductionControl } from '@/components/DeductionControl';
+import { Button } from './ui/button';
+import { Label } from './ui/label';
+import { Modal } from './ui/modal';
+import { MoneyInput } from './MoneyInput';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { SOURCE_META } from '../tax/format';
+import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '../tax/filingStatus';
+import { AVAILABLE_YEARS, taxTablesFor } from '../tax/years';
+import { ALL_SOURCES, allowsNegativeAmount, type IncomeSource, type TaxInput } from '../tax/types';
+import { parse1040 } from '../import/parse1040';
+import { mergeParsedInput, type ParsedReturn } from '../import/parsedReturn';
+import { DeductionControl } from './DeductionControl';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 

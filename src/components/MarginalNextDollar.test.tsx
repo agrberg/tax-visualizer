@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MarginalNextDollar } from './MarginalNextDollar';
-import { calculateTax } from '@/tax/calculate';
-import { makeInput } from '@/tax/testUtils';
+import { calculateTax } from '../tax/calculate';
+import { makeInput } from '../tax/testUtils';
 
 describe('MarginalNextDollar', () => {
   it('adds gain cards and renames the preferential card when a capital loss changes the gain rate', () => {

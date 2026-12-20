@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { SavedScenarios } from '@/components/SavedScenarios';
-import { Modal } from '@/components/ui/modal';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { loadScenarios, saveScenarios } from '@/storage';
-import { hasScenario, normalizeName, saveScenario, removeScenario, renameScenario, type Scenarios } from '@/scenarios';
-import type { TaxInput } from '@/tax/types';
+import { SavedScenarios } from './SavedScenarios';
+import { Modal } from './ui/modal';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Label } from './ui/label';
+import { loadScenarios, saveScenarios } from '../storage';
+import { hasScenario, normalizeName, saveScenario, removeScenario, renameScenario, type Scenarios } from '../scenarios';
+import type { TaxInput } from '../tax/types';
 
 /** A pending scenario action awaiting in-app confirmation (replaces window.confirm/prompt). */
 type ScenarioDialog =

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Check, Link2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { shareHash } from '@/shareLink';
-import type { TaxInput } from '@/tax/types';
+import { Button } from './ui/button';
+import { shareHash } from '../shareLink';
+import type { TaxInput } from '../tax/types';
 
 /** Copies a shareable link that encodes the current inputs in the URL hash. */
 export function ShareLinkButton({ input }: { input: TaxInput }) {

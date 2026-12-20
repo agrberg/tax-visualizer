@@ -3,11 +3,10 @@ import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { IncomeForm } from './IncomeForm';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { AVAILABLE_YEARS } from '@/tax/years';
-import { FILING_STATUS_LABELS } from '@/tax/filingStatus';
-import type { TaxInput } from '@/tax/types';
-import { makeInput } from '@/tax/testUtils';
+import { AVAILABLE_YEARS } from '../tax/years';
+import { FILING_STATUS_LABELS } from '../tax/filingStatus';
+import type { TaxInput } from '../tax/types';
+import { makeInput } from '../tax/testUtils';
 
 // A no-netting capital-gains summary for the CapitalNettingNote — net equals taxable, so
 // the note stays inactive. These IncomeForm tests exercise the money fields and selects,
@@ -35,16 +34,14 @@ function Harness({
 }) {
   const [value, setValue] = useState<TaxInput>(initial ?? makeInput());
   return (
-    <TooltipProvider>
-      <IncomeForm
-        value={value}
-        capitalGains={capitalGains}
-        onChange={(next) => {
-          setValue(next);
-          onChange(next);
-        }}
-      />
-    </TooltipProvider>
+    <IncomeForm
+      value={value}
+      capitalGains={capitalGains}
+      onChange={(next) => {
+        setValue(next);
+        onChange(next);
+      }}
+    />
   );
 }
 
