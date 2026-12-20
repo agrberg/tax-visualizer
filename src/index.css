@@ -1,99 +1,109 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
+@import 'ledger-theme/theme.css';
 
-@custom-variant dark (&:is(.dark *));
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.269 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-}
-
+/* Source colors for the bars, towers and swatches: light-dark(light theme, dark theme). Each is
+   at least 3:1 against both paper tones (src/sourceColors.test.ts), so a graphic stays visible. */
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-src-wages: var(--color-green-500);
-  --color-src-retirement: var(--color-teal-500);
-  --color-src-interest: var(--color-orange-500);
-  --color-src-nonqual: var(--color-sky-500);
-  --color-src-stgains: var(--color-rose-500);
-  --color-src-qualdiv: var(--color-violet-500);
-  --color-src-ltgains: var(--color-fuchsia-600);
+  --color-src-wages: light-dark(#008236, #00c950); /* green 700, 500 */
+  --color-src-retirement: light-dark(#009689, #00bba7); /* teal 600, 500 */
+  --color-src-interest: light-dark(#f54900, #ff6900); /* orange 600, 500 */
+  --color-src-nonqual: light-dark(#0084d1, #00a6f4); /* sky 600, 500 */
+  --color-src-stgains: light-dark(#ff2056, #ff2056); /* rose 500 */
+  --color-src-qualdiv: light-dark(#8e51ff, #8e51ff); /* violet 500 */
+  --color-src-ltgains: light-dark(#c800de, #c800de); /* fuchsia 600 */
 }
 
 @layer base {
-  * {
-    border-color: var(--border);
-    outline-color: color-mix(in oklch, var(--ring) 50%, transparent);
+  /* Tailwind v4 borders default to currentColor; hairlines use the ledger rule color. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--rule);
   }
-  body {
-    margin: 0;
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+
   /* Tailwind v4's Preflight no longer sets cursor: pointer on buttons. Exclude both the
      native :disabled state and aria-disabled (the disabled signal for role="button"). */
   button:not(:disabled):not([aria-disabled='true']),
   [role='button']:not([aria-disabled='true']) {
     cursor: pointer;
+  }
+}
+
+/* The radix Select is not a native <select>, so it borrows the ledger field look (.field__input)
+   and adds a CSS chevron and a dropdown that matches .popover. */
+@layer components {
+  .select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .select-trigger::after {
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-top: -0.25rem;
+    border-right: 2px solid var(--ink-muted);
+    border-bottom: 2px solid var(--ink-muted);
+    content: '';
+    transform: rotate(45deg);
+  }
+
+  .select-trigger:disabled {
+    cursor: not-allowed;
+  }
+
+  .select-content {
+    min-width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
+    overflow: hidden auto;
+    border: 2px solid var(--ink);
+    background: var(--paper-raised);
+    color: var(--ink);
+    font-family: var(--font-chrome);
+    font-size: 0.9rem;
+  }
+
+  .select-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+
+  .select-item[data-highlighted] {
+    background: var(--marker-fill);
+  }
+
+  .select-item[data-disabled] {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .select-label {
+    padding: 0.4rem 0.6rem;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+  }
+
+  .select-separator {
+    height: 1px;
+    margin: 0.25rem 0;
+    background: var(--rule);
+  }
+
+  .select-scroll {
+    display: flex;
+    justify-content: center;
+    padding: 0.25rem 0;
+    color: var(--ink-muted);
+    font-size: 0.7rem;
   }
 }
