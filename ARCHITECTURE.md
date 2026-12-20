@@ -275,6 +275,13 @@ capital gain taken from the 1040 face with no Schedule D to split it) are flagge
 `assumed` and shown as "assumed — verify" there. Nothing is applied to
 `TaxInput` until the user confirms in the review modal.
 
+`DRIFTING_FIELD_IDS` is **effective-dated**: each drifting field lists only the years
+it _changes_, newest-first, and `lineIdForYear` returns the first entry with
+`since ≤ year`, so recent forms match first and adding a year is a one-line prepend.
+Reading pensions by its year id sidesteps the 2019 `5b` = Social Security trap by
+construction. Year _misdetection_ is a known gap left for later (a year hint or a
+most-frequent `20xx` scan).
+
 ### Scope decisions, and what the 1040 cannot tell us
 
 The import feature was scoped deliberately, and two options were rejected:
