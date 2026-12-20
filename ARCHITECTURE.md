@@ -1,8 +1,8 @@
 # Architecture
 
 A single-page React app with no backend. All computation is pure, synchronous,
-client-side TypeScript; the only I/O is `localStorage` for input and saved-scenario
-persistence, plus reading a dropped Form 1040 PDF for import (see
+client-side TypeScript; the only I/O is `localStorage` for input, saved-scenario, and
+theme-choice persistence, plus reading a dropped Form 1040 PDF for import (see
 [PDF 1040 import pipeline](#pdf-1040-import-pipeline)) — both stay local to the browser.
 
 The design splits cleanly into two halves:
@@ -24,7 +24,9 @@ flowchart TB
 
     subgraph ui["React UI (src/)"]
         form["IncomeForm"]
-        saved["SavedScenarios<br/>(save / load named inputs)"]
+        saved["ScenarioManager → SavedScenarios<br/>(save / load named inputs)"]
+        importer["ImportReturn<br/>(1040 PDF, review step)"]
+        share["ShareLinkButton<br/>(shareLink.ts)"]
         app["App.tsx<br/>useState&lt;TaxInput&gt;"]
         storage["storage.ts<br/>(localStorage)"]
 
@@ -42,6 +44,9 @@ flowchart TB
 
     user -->|edits fields| form
     user -->|save / load scenario| saved
+    user -->|drops a 1040 PDF| importer
+    importer -->|confirmed fields| app
+    app -->|encodes input| share
     form -->|onChange| app
     saved -->|onSave / onLoad / onRename| app
     app <-->|load / save input + scenarios| storage
@@ -342,7 +347,10 @@ income into ordinary when there's no ladder already exists for that path.
 | `App.tsx`                     | Input + scenario state, persistence, memoized compute, layout                                                                                                                                                                                                                                                               |
 | `scenarios.ts`                | Named input scenarios — `save` / `rename` / `remove` / list                                                                                                                                                                                                                                                                 |
 | `storage.ts`                  | `localStorage` load / save for input + scenarios                                                                                                                                                                                                                                                                            |
-| `components/`                 | Form, visualizations, and the saved-scenarios panel (see overview diagram)                                                                                                                                                                                                                                                  |
+| main.tsx                      | Mounts `App` inside `ErrorBoundary`                                                                                                                                                                                                                                                                                         |
+| shareLink.ts                  | URL-hash codec: encode / decode a `TaxInput` as `#v=1&…` (the year rides as `y`)                                                                                                                                                                                                                                            |
+| `components/`                 | Form, visualizations, `ScenarioManager` (saved-scenarios panel and its dialogs), and `ShareLinkButton` (see overview diagram)                                                                                                                                                                                               |
+| `components/ui/`              | Radix `Select` and `Popover` wrappers and the native-`<dialog>` `Modal`, styled with `ledger-theme` classes                                                                                                                                                                                                                 |
 | `import/parse1040.ts`         | Composition root — dynamically loads `pdfText.ts`, builds the `Form1040`, and hands it to `ReturnExtractor.extract`                                                                                                                                                                                                         |
 | `import/pdfText.ts`           | Pulls positioned text items out of a PDF via `pdfjs-dist`; stops after a caller-supplied page predicate                                                                                                                                                                                                                     |
 | `import/rows.ts`              | Reconstruct form "rows" from positioned text (`groupRows`) + `parseAmount`                                                                                                                                                                                                                                                  |
@@ -357,16 +365,21 @@ income into ordinary when there's no ladder already exists for that path.
 
 ## Conventions & constraints
 
+- **Styling.** The shared [`ledger-theme`](https://github.com/agrberg/ledger-theme) package (git
+  dependency, pinned by tag) supplies the tokens, the CSS classes, and the layout components
+  (`SiteHeader`, `PartHeader`, `Field`, `ThemeToggle`). Components use its classes and Tailwind
+  utilities on its tokens (`text-ink-muted`, `bg-paper-raised`); there is no shadcn. The
+  income-source colors (`--color-src-*`) live in `src/index.css` as light-dark pairs.
 - **Purity.** Everything under `src/tax/` is a pure function of its arguments —
   no globals, no clock, no randomness — which is what makes the unit tests
   (`*.test.ts`) exhaustive and fast.
 - **Data-driven rules.** Brackets, ladders, and surcharges are data, not
   branching logic. Adding a tax year is a new file in `src/tax/years/`, registered
-  in `years/index.ts` (and listed in `AVAILABLE_YEARS` to surface it in the picker) —
+  in `years/index.ts` (`AVAILABLE_YEARS`, which feeds the year picker, is derived from the registry) —
   see [`src/tax/years/README.md`](src/tax/years/README.md) for the checklist, source
   map, and a copy-paste template; adding a jurisdiction is a new `Jurisdiction` object.
 - **One direction of dependency.** UI depends on the engine; the engine depends
-  on nothing in `src/components/`. The `@/` alias points at `src/`.
+  on nothing in `src/components/`. Imports are relative paths; there is no path alias.
 - **Federal only.** No state tax, credits, phase-outs, or AMT — by design (see
   the disclaimer in `README.md`).
 - **`SIGNED_SOURCES` is the allowlist for income fields that may go negative.**

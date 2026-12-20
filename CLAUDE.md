@@ -17,13 +17,15 @@ npm run format:check   # Prettier, check only (used in CI)
 npm test               # Vitest, run once
 npm run test:watch     # Vitest, watch mode
 npm run test:coverage  # Vitest with a V8 coverage report (no thresholds)
+npm run check          # format:check, lint, build, and test together
+npm run all            # check, then e2e and e2e:a11y
 npm run e2e            # Playwright smoke tests against the built site (CSP, no outside requests, PDF import)
 npm run e2e:a11y       # Informational axe accessibility scan (findings do not block CI)
 ```
 
 Run a single test file: `npx vitest run src/tax/engine.test.ts`
 
-Before every commit, `npm run lint`, `npm run format:check`, and `npm test` must pass, and `npm run build` must pass when types or config changed. CI runs the same checks on pull requests, and the deploy workflow runs format, lint, and tests on pushes to `main`.
+Before every commit, `npm run check` (format:check, lint, build, test) must pass. CI runs the same checks plus `e2e` and the informational `a11y` scan on pull requests, and the deploy workflow runs format, lint, and tests on pushes to `main`.
 
 The Node version is pinned in `.tool-versions`.
 
@@ -42,6 +44,8 @@ Keep `src/tax/` pure (no React, no DOM, no side effects): `TaxInput` in, `TaxRes
 Module map, the engine pipeline, and the PDF 1040 import design (year-first detection, id-by-year
 field map, label cross-checks) live in [ARCHITECTURE.md](ARCHITECTURE.md). Adding a new tax year: see
 `src/tax/years/README.md`.
+
+Styling comes from the shared `ledger-theme` package (git dependency; classes such as `.button`, `.field`, `.ledger-table`, `.popover`, `.dialog`) plus Tailwind utilities on its tokens. There is no shadcn and no `@/` path alias: use relative imports. The radix `Select`/`Popover` wrappers in `src/components/ui/` stay app-local. A general component the theme lacks goes into `ledger-theme`, not an app override.
 
 ### Persistence and sharing
 
@@ -87,7 +91,7 @@ Two Vitest environments (configured in `vite.config.ts`):
 - **Node** (`*.test.ts`) — for pure tax-logic tests; fast, no DOM
 - **jsdom** (`*.test.tsx`) — for component tests; setup file at `src/test/setup.ts`
 
-Test files live alongside source files, not in a separate `__tests__/` directory.
+Test files live alongside source files, not in a separate `__tests__/` directory. Playwright specs (smoke checks on the built site and the axe scan in light and dark) live in `e2e/`.
 
 ## Implemented features
 
@@ -110,6 +114,7 @@ Test files live alongside source files, not in a separate `__tests__/` directory
 - **Marginal rate display**: next-dollar cost broken down by income type
 - **Named scenarios**: save/load/rename/delete via localStorage
 - **Share links**: full input encoded in URL hash
+- **Theme**: light, dark, or system, chosen with the header toggle (`ledger-theme`)
 - **PDF 1040 import**: drag-drop to extract income fields from a filed return
 - **Tax years**: 2019–2026
 

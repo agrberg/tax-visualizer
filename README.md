@@ -11,8 +11,9 @@ A frontend-only app that shows how income flows through US federal tax brackets:
 - **Qualified dividends & long-term capital gains** stacked on top of ordinary
   income, filling the 0/15/20% capital-gains ladder, with the room remaining at
   the 0% and 15% levels.
-- **Light-bulb indicators** for the Net Investment Income Tax (3.8%) and the
-  Additional Medicare Tax (0.9%) when income crosses their thresholds.
+- **Surcharge indicators** for Social Security, Medicare, the Net Investment Income
+  Tax (3.8%), and the Additional Medicare Tax (0.9%), each showing its calculation, or
+  why it doesn't apply.
 - A per-source breakdown with each piece's own effective rate and the overall
   weighted rate.
 - Save, reload, rename, and delete named **scenarios** of your inputs, persisted
@@ -21,6 +22,7 @@ A frontend-only app that shows how income flows through US federal tax brackets:
   filing status, tax year, and deduction — entirely client-side, with a review step
   before anything is applied. 2026 import support follows once the IRS publishes
   the 2026 Form 1040.
+- **Light, dark, or system theme**, from the shared paper-and-ink styling.
 
 Estimates for education, not tax advice. Federal only. Figures depend on the
 selected year — for example, 2026 per IRS Rev. Proc. 2025-32 and 2025 per IRS Rev. Proc. 2024-40
@@ -28,8 +30,9 @@ with the OBBBA standard deductions. NIIT / Additional Medicare thresholds are st
 
 ## Stack
 
-Vite + React + TypeScript, Tailwind + shadcn/ui, Vitest. Static build — no
-backend. Inputs and saved scenarios persist to `localStorage`.
+Vite + React + TypeScript, Tailwind with the shared [`ledger-theme`](https://github.com/agrberg/ledger-theme)
+paper-and-ink styling, Vitest, and Playwright. Static build — no backend. Inputs, saved
+scenarios, and the theme choice persist to `localStorage`.
 
 ## Getting started
 
@@ -49,12 +52,16 @@ The dev server prints a URL. Note it includes the base path:
 
 ```bash
 npm run dev           # dev server with hot reload
-npm run test          # tax-logic unit tests (Vitest)
+npm run test          # unit and component tests (Vitest)
 npm run lint          # oxlint
 npm run format        # Prettier — write formatting fixes
 npm run format:check  # Prettier — check only, no writes (used in CI)
 npm run build         # type-check + production build to dist/
 npm run preview       # serve the built dist/ locally — smoke-test before deploying
+npm run e2e           # Playwright smoke tests against the built site
+npm run e2e:a11y      # informational axe accessibility scan, light and dark
+npm run check         # format:check, lint, build, and test — what CI runs besides e2e
+npm run all           # check, then e2e and e2e:a11y
 ```
 
 This repo has one commit that's a repo-wide Prettier reformat, listed in `.git-blame-ignore-revs`.
@@ -74,28 +81,24 @@ Change it to `/` if you deploy to a custom domain or a `user.github.io` root.
 
 ## Where things live
 
-- `src/tax/years/` — the per-year tax tables (`2019.ts`…`2026.ts`) plus the
-  registry `index.ts` (`taxTablesFor`, `AVAILABLE_YEARS`, `DEFAULT_TAX_YEAR`,
-  `isSupportedTaxYear`). Adding a year is a new file registered here — see
-  [`src/tax/years/README.md`](src/tax/years/README.md) for the step-by-step.
-- `src/tax/filingStatus.ts` — filing-status labels, the validity guard, and the
-  canonical status list.
-- `src/tax/calculate.ts` — the top-level `calculateTax` orchestrator; it resolves
-  the selected year's tables (`taxTablesFor(input.taxYear)`) and wires together the
-  pure tax logic in focused modules alongside it: `income.ts` (classification),
-  `deduction.ts`, `engine.ts` (bracket fills), `federal.ts` / `jurisdiction.ts`
-  (the federal computation), `input.ts` (the input sanitizer shared by storage,
-  share links, and import), `surcharges.ts` (NIIT / Additional Medicare),
-  `marginal.ts` (next-dollar cost), and `attribution.ts` (per-source breakdown).
-- `src/tax/*.test.ts` — unit tests for those modules (`calculate`, `deduction`,
-  `engine`, `surcharges`, `years`).
-- `src/components/` — the income form, the two towers, the marginal
-  next-dollar view, the income/tax composition views, surcharge indicators,
-  the overall breakdown, and the saved-scenarios panel.
-- `src/scenarios.ts` + `src/storage.ts` — named input **scenarios** and their
-  `localStorage` persistence.
+- `src/tax/` — the pure tax engine. `calculate.ts` (`calculateTax`) orchestrates focused
+  modules for classification, deductions, bracket math, surcharges, marginal cost, and
+  per-source attribution; `years/` holds the per-year tables and registry (adding a year:
+  [`src/tax/years/README.md`](src/tax/years/README.md)). The module-by-module map is in
+  [`ARCHITECTURE.md`](ARCHITECTURE.md).
+- `src/components/` — the income form, the two towers, the marginal next-dollar view, the
+  income/tax composition views, surcharge indicators, the overall breakdown, the share-link
+  button, and the saved-scenarios panel.
+- `src/components/ui/` — the radix `Select` and `Popover` wrappers and the
+  native-`<dialog>` `Modal`, styled with `ledger-theme` classes.
+- `src/index.css` — imports Tailwind and `ledger-theme`, adds the per-theme
+  `--color-src-*` income-source colors (`src/sourceColors.test.ts` checks each is at
+  least 3:1 on both paper tones) and the radix `Select` styling.
+- `src/scenarios.ts`, `src/storage.ts`, `src/shareLink.ts` — named input **scenarios**,
+  their `localStorage` persistence, and the URL-hash share-link codec.
 - `src/import/` — the Form 1040 PDF import pipeline (`parse1040.ts` entry point)
   and `src/components/ImportReturn.tsx`, the drop-zone + review-modal UI.
+- `e2e/` — Playwright smoke and axe tests, with a synthetic 1040 PDF generator.
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the data flow and module map, with
 diagrams.
