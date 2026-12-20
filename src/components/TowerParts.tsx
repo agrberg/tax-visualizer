@@ -28,7 +28,7 @@ export function HoverTooltip({
   if (!visible) return null;
   return createPortal(
     <div
-      className="pointer-events-none fixed z-50 w-60 rounded-md border bg-popover p-3 text-popover-foreground shadow-md"
+      className="pointer-events-none fixed z-50 w-60 rounded-md border bg-paper-raised p-3 text-ink shadow-md"
       style={{ left: Math.max(0, Math.min(pos.x + 16, window.innerWidth - 260)), top: pos.y + 16 }}
     >
       {children}
@@ -55,7 +55,7 @@ export function HoveredSlice({
         <span className={`size-2.5 rounded-full ${swatch}`} aria-hidden />
         {label}
       </div>
-      <div className="mt-0.5 text-xs text-muted-foreground">
+      <div className="mt-0.5 text-xs text-ink-muted">
         {formatCurrency(taxable)} taxable · {formatCurrency(tax)} tax
       </div>
     </div>
@@ -67,12 +67,12 @@ export function BracketBreakdown({ title, fills, total }: { title: string; fills
   const rows = fills.filter((f) => f.amountInBracket > 0);
   return (
     <div>
-      <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{title}</div>
+      <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-ink-muted">{title}</div>
       <table className="w-full text-xs">
         <tbody>
           {rows.map((f) => (
             <tr key={f.rate}>
-              <td className="py-0.5 pr-2 tabular-nums text-muted-foreground">{formatPercent(f.rate, 0)}</td>
+              <td className="py-0.5 pr-2 tabular-nums text-ink-muted">{formatPercent(f.rate, 0)}</td>
               <td className="py-0.5 pr-2 text-right tabular-nums">{formatCurrency(f.amountInBracket)}</td>
               <td className="py-0.5 text-right tabular-nums">{formatCurrency(f.taxInBracket)}</td>
             </tr>
@@ -117,29 +117,29 @@ export function CompositionTooltip({
           <Swatch colors={colors} />
           {label}
         </div>
-        <div className="mt-0.5 text-xs text-muted-foreground">{subtitle}</div>
+        <div className="mt-0.5 text-xs text-ink-muted">{subtitle}</div>
       </div>
       <table className="w-full text-xs">
         <tbody>
           <tr>
-            <td className="py-0.5 text-muted-foreground">Amount</td>
+            <td className="py-0.5 text-ink-muted">Amount</td>
             <td className="py-0.5 text-right tabular-nums">{formatCurrency(amount)}</td>
           </tr>
           <tr>
-            <td className="py-0.5 text-muted-foreground">Tax</td>
+            <td className="py-0.5 text-ink-muted">Tax</td>
             <td className="py-0.5 text-right tabular-nums">{formatCurrency(tax)}</td>
           </tr>
           <tr>
-            <td className="py-0.5 text-muted-foreground">Take-home</td>
+            <td className="py-0.5 text-ink-muted">Take-home</td>
             <td className="py-0.5 text-right tabular-nums">{formatCurrency(amount - tax)}</td>
           </tr>
           <tr>
-            <td className="py-0.5 text-muted-foreground">Effective rate</td>
+            <td className="py-0.5 text-ink-muted">Effective rate</td>
             <td className="py-0.5 text-right tabular-nums">{formatPercent(effectiveRate, 1)}</td>
           </tr>
           {ratio !== undefined && (
             <tr>
-              <td className="py-0.5 text-muted-foreground">Tax ÷ income share</td>
+              <td className="py-0.5 text-ink-muted">Tax ÷ income share</td>
               <td className="py-0.5 text-right tabular-nums">{ratio.toFixed(2)}×</td>
             </tr>
           )}
@@ -260,10 +260,10 @@ export function TowerColumn({
     <>
       <div className="mb-5 text-center">
         <div className="text-sm font-semibold">{title}</div>
-        <div className="text-xs text-muted-foreground">{subtitle}</div>
+        <div className="text-xs text-ink-muted">{subtitle}</div>
       </div>
       <div
-        className="relative w-full max-w-xs rounded-md border bg-muted/40 sm:max-w-[280px]"
+        className="relative w-full max-w-xs rounded-md border bg-paper-raised sm:max-w-[280px]"
         style={{ height: TOWER_HEIGHT }}
         role={ariaLabel ? 'img' : undefined}
         aria-label={ariaLabel}
@@ -337,7 +337,7 @@ export function SourceLegendRow({
     <div className={`flex items-center gap-1.5 ${className ?? ''}`}>
       <span className={`size-2.5 rounded-full ${swatch}`} aria-hidden />
       <span>{label}</span>
-      <span className="ml-auto text-muted-foreground">{formatCurrency(amount)}</span>
+      <span className="ml-auto text-ink-muted">{formatCurrency(amount)}</span>
     </div>
   );
 }

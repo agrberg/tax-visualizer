@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Check, Link2 } from 'lucide-react';
-import { Button } from './ui/button';
 import { shareHash } from '../shareLink';
 import type { TaxInput } from '../tax/types';
 
@@ -20,16 +18,8 @@ export function ShareLinkButton({ input }: { input: TaxInput }) {
   };
 
   return (
-    <Button type="button" variant="outline" size="sm" className="w-full" onClick={copy}>
-      {copied ? (
-        <>
-          <Check className="size-3.5" /> Link copied
-        </>
-      ) : (
-        <>
-          <Link2 className="size-3.5" /> Copy share link
-        </>
-      )}
-    </Button>
+    <button type="button" className="button w-full" onClick={copy}>
+      {copied ? 'Link copied' : 'Copy share link'}
+    </button>
   );
 }

@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Input } from './ui/input';
-import { cn } from '../lib/utils';
 import { parseAmountText, sanitizeAmountText } from './amountText';
 
 /**
@@ -19,7 +17,7 @@ export function MoneyInput({
   value,
   allowNegative,
   onChange,
-  className,
+  className = '',
   describedBy,
   ariaLabel,
 }: {
@@ -46,10 +44,10 @@ export function MoneyInput({
 
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">
+      <span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 font-figures text-sm text-ink-muted">
         $
       </span>
-      <Input
+      <input
         id={id}
         aria-describedby={describedBy}
         aria-label={ariaLabel}
@@ -57,7 +55,7 @@ export function MoneyInput({
         // Signed fields use the full-text keyboard so mobile shows a minus key; positive-only
         // fields keep the numeric pad. `type="text"` already; we sanitize input ourselves below.
         inputMode={allowNegative ? 'text' : 'numeric'}
-        className={cn('pl-6', className)}
+        className={`field__input pl-6 ${className}`}
         value={text}
         placeholder="0"
         onChange={(e) => {

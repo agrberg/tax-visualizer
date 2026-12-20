@@ -1,4 +1,3 @@
-import { Info } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { marginalNextDollar } from '../tax/marginal';
 import type { MarginalScenario, TaxResult } from '../tax/types';
@@ -8,6 +7,10 @@ const cents = (rate: number) => `${(rate * 100).toFixed(1)}¢`;
 const centsExact = (rate: number) => `${+(rate * 100).toFixed(2)}¢`;
 // The whole dollar kept reads as "$1", not "100.0¢".
 const keepLabel = (kept: number) => (kept >= 1 ? '$1' : cents(kept));
+// A segment narrower than this is too small for its label; the receipt rows below still list it.
+const MIN_LABELED_RATE = 0.05;
+// Below this the label only fits from the `sm` breakpoint up.
+const ALWAYS_LABELED_RATE = 0.08;
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const LABELS: Record<MarginalScenario['key'], { label: string; baseLabel: string; hint: string }> = {
@@ -43,6 +46,11 @@ const LABELS: Record<MarginalScenario['key'], { label: string; baseLabel: string
   },
 };
 
+function segmentLabel(rate: number, text: string) {
+  if (rate >= ALWAYS_LABELED_RATE) return text;
+  return rate >= MIN_LABELED_RATE ? <span className="hidden sm:inline">{text}</span> : '';
+}
+
 /** A component of the next dollar: its color, label, and cents — for the receipt rows. */
 interface Part {
   label: string;
@@ -73,27 +81,31 @@ export function MarginalNextDollar({ result }: { result: TaxResult }) {
         // Receipt rows: base tax, each surtax, then what's kept — colors match the bar.
         const parts: Part[] = [];
         if (s.baseRate > 0) {
-          parts.push({ label: capitalize(meta.baseLabel), value: cents(s.baseRate), dot: 'bg-slate-500' });
+          parts.push({ label: capitalize(meta.baseLabel), value: cents(s.baseRate), dot: 'bg-slate-600' });
         }
         for (const su of s.surtaxes) {
           parts.push({
             label: su.label,
             value: centsExact(su.rate),
-            dot: su.tone === 'bump' ? 'bg-violet-500' : 'bg-amber-500',
+            dot: su.tone === 'bump' ? 'bg-violet-700' : 'bg-amber-700',
             bump: su.tone === 'bump',
           });
         }
-        parts.push({ label: 'Keep', value: cents(kept), dot: 'bg-emerald-500' });
+        parts.push({ label: 'Keep', value: cents(kept), dot: 'bg-emerald-700' });
 
         return (
           <div key={s.key} className="py-4 first:pt-0 last:pb-0">
             <div className="mb-1.5 flex items-start justify-between gap-2">
-              <span className="flex items-center gap-1 text-sm font-medium">
+              <span className="flex items-center gap-2 text-sm font-medium">
                 {meta.label}
                 <Popover>
                   <PopoverTrigger asChild>
-                    <button type="button" className="shrink-0 text-muted-foreground" aria-label={`About ${meta.label}`}>
-                      <Info className="size-3.5" />
+                    <button
+                      type="button"
+                      className="help-term shrink-0 text-xs text-ink-muted"
+                      aria-label={`About ${meta.label}`}
+                    >
+                      About
                     </button>
                   </PopoverTrigger>
                   <PopoverContent className="max-w-60 text-xs">{meta.hint}</PopoverContent>
@@ -104,35 +116,38 @@ export function MarginalNextDollar({ result }: { result: TaxResult }) {
 
             <div className="flex h-6 w-full overflow-hidden rounded-md border text-[10px] font-medium text-white">
               <div
-                className="flex items-center justify-center bg-slate-500"
+                className="flex items-center justify-center bg-slate-600"
                 style={{ width: `${s.baseRate * 100}%`, minWidth: s.baseRate > 0 ? '0.375rem' : undefined }}
               >
-                {s.baseRate >= 0.08 ? cents(s.baseRate) : ''}
+                {segmentLabel(s.baseRate, cents(s.baseRate))}
               </div>
               {s.surtaxes.map((su) => (
                 <div
                   key={su.label}
-                  className={`flex items-center justify-center ${su.tone === 'bump' ? 'bg-violet-500' : 'bg-amber-500'}`}
+                  className={`flex items-center justify-center border-l border-white/60 ${su.tone === 'bump' ? 'bg-violet-700' : 'bg-amber-700'}`}
                   style={{ width: `${su.rate * 100}%`, minWidth: su.rate > 0 ? '0.375rem' : undefined }}
                   title={`${centsExact(su.rate)} ${su.label}`}
                 >
-                  {su.rate >= 0.08 ? centsExact(su.rate) : ''}
+                  {segmentLabel(su.rate, centsExact(su.rate))}
                 </div>
               ))}
-              <div className="flex items-center justify-center bg-emerald-500" style={{ width: `${kept * 100}%` }}>
+              <div
+                className="flex items-center justify-center border-l border-white/60 bg-emerald-700"
+                style={{ width: `${kept * 100}%` }}
+              >
                 {kept >= 0.1 ? `keep ${keepLabel(kept)}` : ''}
               </div>
             </div>
 
             {noTax ? (
-              <div className="mt-1.5 text-xs text-muted-foreground">No tax on the next dollar — keep the full $1.</div>
+              <div className="mt-1.5 text-xs text-ink-muted">No tax on the next dollar — keep the full $1.</div>
             ) : (
               <div className="mt-1.5 space-y-0.5 text-xs">
                 {parts.map((p, i) => (
                   <div key={`${p.label}-${i}`} className="flex items-center gap-1.5">
                     <span className={`size-2 shrink-0 rounded-full ${p.dot}`} aria-hidden />
-                    <span className={p.bump ? 'text-violet-600' : 'text-muted-foreground'}>{p.label}</span>
-                    <span className="ml-auto tabular-nums text-foreground">{p.value}</span>
+                    <span className={p.bump ? 'text-note' : 'text-ink-muted'}>{p.label}</span>
+                    <span className="ml-auto tabular-nums text-ink">{p.value}</span>
                   </div>
                 ))}
               </div>

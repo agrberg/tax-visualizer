@@ -1,8 +1,5 @@
 import { useState } from 'react';
-import { Pencil, Trash2 } from 'lucide-react';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
+import { Field } from 'ledger-theme';
 import { normalizeName, scenarioNames, type Scenarios } from '../scenarios';
 
 interface SavedScenariosProps {
@@ -35,64 +32,55 @@ export function SavedScenarios({
   };
 
   return (
-    <div className="space-y-3">
-      <Label htmlFor="saveName" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        Scenarios
-      </Label>
-
-      <div className="flex gap-2">
-        <Input
-          id="saveName"
-          type="text"
-          placeholder="Name this scenario"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSave();
-          }}
-        />
-        <Button type="button" size="sm" disabled={!canSave} onClick={handleSave}>
-          Save
-        </Button>
-      </div>
+    <div>
+      <Field label="Scenarios">
+        {(control) => (
+          <div className="flex gap-2">
+            <input
+              {...control}
+              type="text"
+              placeholder="Name this scenario"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleSave();
+              }}
+            />
+            <button type="button" className="button" disabled={!canSave} onClick={handleSave}>
+              Save
+            </button>
+          </div>
+        )}
+      </Field>
 
       {names.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No scenarios yet</p>
+        <p className="text-sm text-ink-muted">No scenarios yet</p>
       ) : (
-        <ul className="space-y-1">
+        <ul className="m-0 list-none p-0">
           {names.map((n) => (
-            <li key={n} className="flex items-center gap-1">
+            <li
+              key={n}
+              className="flex flex-wrap items-center gap-1 border-b border-rule py-1 pr-2 has-[[aria-current=true]]:bg-marker-fill"
+            >
               <button
                 type="button"
                 onClick={() => onLoad(n)}
-                className={`flex-1 truncate rounded-md px-2 py-1 text-left text-sm hover:bg-accent hover:text-accent-foreground ${
-                  n === selectedName ? 'bg-accent font-medium text-accent-foreground' : ''
-                }`}
+                className="button button--quiet min-w-0 flex-auto break-words text-left aria-[current=true]:font-bold"
                 aria-current={n === selectedName}
               >
                 {n}
               </button>
-              <Button type="button" variant="ghost" size="xs" onClick={() => onUpdate(n)}>
-                Update
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                aria-label={`Rename ${n}`}
-                onClick={() => onRename(n)}
-              >
-                <Pencil />
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                aria-label={`Delete ${n}`}
-                onClick={() => onDelete(n)}
-              >
-                <Trash2 />
-              </Button>
+              <div className="ml-auto flex gap-1">
+                <button type="button" className="button" onClick={() => onUpdate(n)}>
+                  Update
+                </button>
+                <button type="button" className="button" aria-label={`Rename ${n}`} onClick={() => onRename(n)}>
+                  Rename
+                </button>
+                <button type="button" className="button" aria-label={`Delete ${n}`} onClick={() => onDelete(n)}>
+                  Delete
+                </button>
+              </div>
             </li>
           ))}
         </ul>

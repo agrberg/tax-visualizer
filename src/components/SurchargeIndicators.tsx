@@ -1,19 +1,12 @@
-import { Lightbulb } from 'lucide-react';
 import { formatCurrency, formatRatePercent } from '../tax/format';
 import type { SurchargeResult } from '../tax/types';
-import { cn } from '../lib/utils';
 
 /** A labeled row in the calculation breakdown. */
 function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex justify-between gap-2">
-      <dt className="min-w-0 text-muted-foreground">{label}</dt>
-      <dd
-        className={cn(
-          'shrink-0 tabular-nums',
-          strong ? 'font-semibold text-amber-700 dark:text-amber-400' : 'font-medium',
-        )}
-      >
+      <dt className="min-w-0 text-ink-muted">{label}</dt>
+      <dd className={`shrink-0 font-figures tabular-nums ${strong ? 'font-semibold text-note' : 'font-medium'}`}>
         {value}
       </dd>
     </div>
@@ -24,81 +17,87 @@ function NiitCalc({ s }: { s: SurchargeResult }) {
   const nii = s.investmentIncome ?? 0;
   const lesserIsNii = nii <= s.incomeOverThreshold;
   return (
-    <dl className="mt-1.5 space-y-0.5 text-xs">
-      <Row label="MAGI" value={formatCurrency(s.incomeMeasured)} />
-      <Row label={`Over ${formatCurrency(s.threshold)} threshold`} value={formatCurrency(s.incomeOverThreshold)} />
-      <Row label="Net investment income" value={formatCurrency(nii)} />
-      {s.applies ? (
-        <>
-          <Row
-            label={`Taxed — lesser (${lesserIsNii ? 'net inv. income' : 'MAGI over threshold'})`}
-            value={formatCurrency(s.taxedAmount)}
-          />
-          <Row label={`NIIT (${formatRatePercent(s.rate)})`} value={`+${formatCurrency(s.amount, true)}`} strong />
-        </>
-      ) : (
-        <p className="pt-0.5 text-muted-foreground">
+    <>
+      <dl className="mt-1.5 space-y-0.5 text-xs">
+        <Row label="MAGI" value={formatCurrency(s.incomeMeasured)} />
+        <Row label={`Over ${formatCurrency(s.threshold)} threshold`} value={formatCurrency(s.incomeOverThreshold)} />
+        <Row label="Net investment income" value={formatCurrency(nii)} />
+        {s.applies && (
+          <>
+            <Row
+              label={`Taxed — lesser (${lesserIsNii ? 'net inv. income' : 'MAGI over threshold'})`}
+              value={formatCurrency(s.taxedAmount)}
+            />
+            <Row label={`NIIT (${formatRatePercent(s.rate)})`} value={`+${formatCurrency(s.amount, true)}`} strong />
+          </>
+        )}
+      </dl>
+      {!s.applies && (
+        <p className="mt-1.5 text-xs text-ink-muted">
           {s.incomeOverThreshold <= 0 ? 'MAGI is under the threshold — no NIIT.' : 'No net investment income to tax.'}
         </p>
       )}
-    </dl>
+    </>
   );
 }
 
 function MedicareCalc({ s }: { s: SurchargeResult }) {
   return (
-    <dl className="mt-1.5 space-y-0.5 text-xs">
-      <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
-      <Row label={`Over ${formatCurrency(s.threshold)} threshold`} value={formatCurrency(s.incomeOverThreshold)} />
-      {s.applies ? (
-        <Row
-          label={`Add'l Medicare (${formatRatePercent(s.rate)})`}
-          value={`+${formatCurrency(s.amount, true)}`}
-          strong
-        />
-      ) : (
-        <p className="pt-0.5 text-muted-foreground">Wages are under the threshold — no surtax.</p>
-      )}
-    </dl>
+    <>
+      <dl className="mt-1.5 space-y-0.5 text-xs">
+        <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
+        <Row label={`Over ${formatCurrency(s.threshold)} threshold`} value={formatCurrency(s.incomeOverThreshold)} />
+        {s.applies && (
+          <Row
+            label={`Add'l Medicare (${formatRatePercent(s.rate)})`}
+            value={`+${formatCurrency(s.amount, true)}`}
+            strong
+          />
+        )}
+      </dl>
+      {!s.applies && <p className="mt-1.5 text-xs text-ink-muted">Wages are under the threshold — no surtax.</p>}
+    </>
   );
 }
 
 /** Social Security is *capped*: the rate applies to wages up to the wage base, then stops. */
 function SocialSecurityCalc({ s }: { s: SurchargeResult }) {
   return (
-    <dl className="mt-1.5 space-y-0.5 text-xs">
-      <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
-      <Row label="Wage base cap" value={formatCurrency(s.cap ?? 0)} />
-      {s.applies ? (
-        <>
-          <Row label="Taxed (up to the cap)" value={formatCurrency(s.taxedAmount)} />
-          {s.incomeOverThreshold > 0 && (
-            <Row label="Above cap (untaxed)" value={formatCurrency(s.incomeOverThreshold)} />
-          )}
-          <Row
-            label={`Social Security (${formatRatePercent(s.rate)})`}
-            value={`+${formatCurrency(s.amount, true)}`}
-            strong
-          />
-        </>
-      ) : (
-        <p className="pt-0.5 text-muted-foreground">No wages — no Social Security tax.</p>
-      )}
-    </dl>
+    <>
+      <dl className="mt-1.5 space-y-0.5 text-xs">
+        <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
+        <Row label="Wage base cap" value={formatCurrency(s.cap ?? 0)} />
+        {s.applies && (
+          <>
+            <Row label="Taxed (up to the cap)" value={formatCurrency(s.taxedAmount)} />
+            {s.incomeOverThreshold > 0 && (
+              <Row label="Above cap (untaxed)" value={formatCurrency(s.incomeOverThreshold)} />
+            )}
+            <Row
+              label={`Social Security (${formatRatePercent(s.rate)})`}
+              value={`+${formatCurrency(s.amount, true)}`}
+              strong
+            />
+          </>
+        )}
+      </dl>
+      {!s.applies && <p className="mt-1.5 text-xs text-ink-muted">No wages — no Social Security tax.</p>}
+    </>
   );
 }
 
 /** Base Medicare is a flat rate on all wages — no cap, no threshold. */
 function MedicareBaseCalc({ s }: { s: SurchargeResult }) {
   return (
-    <dl className="mt-1.5 space-y-0.5 text-xs">
-      <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
-      {s.applies ? (
-        <Row label={`Medicare (${formatRatePercent(s.rate)})`} value={`+${formatCurrency(s.amount, true)}`} strong />
-      ) : (
-        <p className="pt-0.5 text-muted-foreground">No wages — no Medicare tax.</p>
-      )}
-    </dl>
+    <>
+      <dl className="mt-1.5 space-y-0.5 text-xs">
+        <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
+        {s.applies && (
+          <Row label={`Medicare (${formatRatePercent(s.rate)})`} value={`+${formatCurrency(s.amount, true)}`} strong />
+        )}
+      </dl>
+      {!s.applies && <p className="mt-1.5 text-xs text-ink-muted">No wages — no Medicare tax.</p>}
+    </>
   );
 }
 
@@ -126,31 +125,19 @@ interface IndicatorProps {
 function Indicator({ title, description, surcharge, children }: IndicatorProps) {
   const on = surcharge.applies;
   return (
-    <div
-      className={cn(
-        'flex items-start gap-3 rounded-lg border p-3 transition-colors',
-        on ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/30' : 'bg-muted/30',
-      )}
-    >
-      <Lightbulb
-        className={cn(
-          'mt-0.5 size-6 shrink-0',
-          on ? 'fill-amber-300 text-amber-500 drop-shadow-[0_0_6px_rgba(251,191,36,0.7)]' : 'text-muted-foreground/50',
-        )}
-      />
-      <div className="min-w-0 flex-1">
+    <div className={`border p-3 ${on ? 'border-note bg-marker-fill' : 'bg-paper-raised'}`}>
+      <div className="min-w-0">
         <div className="flex items-start justify-between gap-2 text-sm font-semibold">
           <span className="min-w-0">{title}</span>
           <span
-            className={cn(
-              'mt-0.5 shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-medium uppercase',
-              on ? 'bg-amber-500 text-white' : 'bg-muted text-muted-foreground',
-            )}
+            className={`mt-0.5 shrink-0 whitespace-nowrap border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
+              on ? 'border-note bg-note text-paper' : 'border-rule text-ink-muted'
+            }`}
           >
             {on ? 'Applies' : 'Inactive'}
           </span>
         </div>
-        <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>
+        <p className="mt-0.5 text-xs text-ink-muted">{description}</p>
         {children}
       </div>
     </div>

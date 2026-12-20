@@ -151,7 +151,7 @@ export function CapitalGainsTower({ result, axisMax }: Props) {
 
         {/* baseline marker: top of ordinary income / where gains start */}
         {baseline > 0 && offset + baseline <= axisMax && (
-          <Marker border="border-t-2 border-foreground/50" bottom={posPct(baseline)} left={formatCurrency(baseline)} />
+          <Marker border="border-t-2 border-ink/50" bottom={posPct(baseline)} left={formatCurrency(baseline)} />
         )}
 
         {/* dollar boundaries the gains have crossed, drawn to scale: threshold left, next rate right */}
@@ -159,7 +159,7 @@ export function CapitalGainsTower({ result, axisMax }: Props) {
           value > 0 && value <= topOfGains ? (
             <Marker
               key={value}
-              border="border-t border-dashed border-foreground/50"
+              border="border-t border-dashed border-ink/50"
               bottom={posPct(value)}
               left={formatCurrency(value)}
               right={rateAbove}

@@ -1,7 +1,4 @@
 import { useRef, useState } from 'react';
-import { FileUp, Upload, X } from 'lucide-react';
-import { Button } from './ui/button';
-import { Label } from './ui/label';
 import { Modal } from './ui/modal';
 import { MoneyInput } from './MoneyInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
@@ -119,7 +116,7 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
   return (
     <>
       <div className="space-y-2">
-        <div className="text-sm font-medium">Start from last year's return</div>
+        <div className="field__label">Start from last year's return</div>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
@@ -129,14 +126,11 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
             setDragging(true);
           }}
           onDragLeave={() => setDragging(false)}
-          className={`flex w-full flex-col items-center gap-1.5 rounded-md border border-dashed px-3 py-6 text-center text-sm transition-colors ${
-            dragging ? 'border-primary bg-primary/5' : 'border-input hover:bg-accent'
+          className={`button flex w-full flex-col items-center gap-1.5 border-dashed px-3 py-6 text-center ${
+            dragging ? 'bg-marker-fill' : ''
           }`}
         >
-          <Upload className="size-5 text-muted-foreground" />
-          <span className="text-muted-foreground">
-            {parsing ? 'Reading…' : 'Drop your 1040 PDF here, or click to choose'}
-          </span>
+          <span>{parsing ? 'Reading…' : 'Drop your 1040 PDF here, or click to choose'}</span>
         </button>
         <input
           ref={inputRef}
@@ -149,15 +143,15 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
             e.target.value = '';
           }}
         />
-        <p className="text-xs text-destructive" aria-live="polite">
+        <p className="m-0 text-xs font-semibold text-fail" aria-live="polite">
           {error}
         </p>
         {notice && (
-          <p className="rounded-md bg-amber-50 p-2 text-xs text-amber-900" aria-live="polite">
+          <p className="field-readout text-xs" aria-live="polite">
             {notice}
           </p>
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-ink-muted">
           Reads income figures only, in your browser — nothing is uploaded. You'll confirm the values before they're
           applied.
         </p>
@@ -167,39 +161,34 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
         open={!!review}
         onClose={() => setReview(null)}
         labelledBy="import-review-title"
+        className="max-w-2xl"
         header={
           review && (
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
-                <div id="import-review-title" className="flex items-center gap-2 text-base font-medium">
-                  <FileUp className="size-4" />
+                <div id="import-review-title" className="dialog__title m-0">
                   Review imported values
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-ink-muted">
                   Found {ALL_SOURCES.filter((s) => review.detected.has(s)).length} of {ALL_SOURCES.length} income
                   figures from your {review.draft.taxYear} return. Edit anything below, then apply.
                 </p>
               </div>
-              <button
-                type="button"
-                aria-label="Close"
-                onClick={() => setReview(null)}
-                className="-mr-1 -mt-1 rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <X className="size-4" />
+              <button type="button" className="button button--quiet shrink-0" onClick={() => setReview(null)}>
+                Close
               </button>
             </div>
           )
         }
         footer={
           review && (
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1" onClick={() => setReview(null)}>
+            <div className="dialog__actions m-0">
+              <button type="button" className="button" onClick={() => setReview(null)}>
                 Cancel
-              </Button>
-              <Button size="sm" className="flex-1" onClick={apply}>
+              </button>
+              <button type="button" className="button font-semibold" onClick={apply}>
                 Import
-              </Button>
+              </button>
             </div>
           )
         }
@@ -207,24 +196,24 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
         {review && (
           <div className="space-y-4">
             {review.warnings.length > 0 && (
-              <ul className="space-y-1 rounded-md bg-amber-50 p-2 text-xs text-amber-900">
+              <ul className="field-readout m-0 list-none space-y-1 text-xs">
                 {review.warnings.map((w, i) => (
                   <li key={i}>⚠ {w}</li>
                 ))}
               </ul>
             )}
 
-            <div className="space-y-1.5">
-              <Label htmlFor="import-filing-status" className="text-sm">
+            <div className="field m-0">
+              <label htmlFor="import-filing-status" className="field__label">
                 Filing status
-              </Label>
+              </label>
               <Select
                 value={review.draft.filingStatus}
                 onValueChange={(v) => {
                   if (isFilingStatus(v)) setField({ filingStatus: v });
                 }}
               >
-                <SelectTrigger id="import-filing-status" className="w-full">
+                <SelectTrigger id="import-filing-status">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -242,12 +231,12 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
               />
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="import-tax-year" className="text-sm">
+            <div className="field m-0">
+              <label htmlFor="import-tax-year" className="field__label">
                 Tax year
-              </Label>
+              </label>
               <Select value={String(review.draft.taxYear)} onValueChange={(v) => setField({ taxYear: Number(v) })}>
-                <SelectTrigger id="import-tax-year" className="w-full">
+                <SelectTrigger id="import-tax-year">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -265,8 +254,8 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
               />
             </div>
 
-            <div className="space-y-1.5">
-              <p className="text-sm font-medium">Deduction</p>
+            <div className="field m-0">
+              <p className="field__label m-0">Deduction</p>
               <DeductionControl
                 value={review.draft.deduction}
                 onChange={(d) => setField({ deduction: d })}
@@ -328,12 +317,12 @@ function ReviewMoneyField({
   onChange: (n: number) => void;
 }) {
   return (
-    <div className="space-y-1">
-      <div className="flex items-center gap-1.5">
+    <div className="field m-0">
+      <div className="flex items-center gap-2">
         <span className={`size-2.5 rounded-full ${SOURCE_META[source].swatch}`} aria-hidden />
-        <Label htmlFor={`import-${source}`} className="text-sm">
+        <label htmlFor={`import-${source}`} className="field__label">
           {SOURCE_META[source].label}
-        </Label>
+        </label>
       </div>
       <MoneyInput
         id={`import-${source}`}
@@ -352,8 +341,8 @@ function ReviewMoneyField({
 }
 
 /**
- * The provenance line under a reviewed field: a green "from <source>" when confidently detected,
- * an amber "assumed … — verify" when the value came from a lower-confidence path (older-form
+ * The provenance line under a reviewed field: a "from <source>" in the pass color when confidently detected,
+ * a note-colored "assumed … — verify" when the value came from a lower-confidence path (older-form
  * fallback, or 1040 capital gain read as long-term), nothing if detected but the source is
  * unknown, or a muted fallback when it wasn't detected at all.
  */
@@ -371,10 +360,10 @@ function DetectedNote({
   if (detected) {
     if (!provenance) return null;
     return assumed ? (
-      <p className="text-xs text-amber-700">assumed from {provenance} — verify</p>
+      <p className="field__hint m-0 text-xs font-semibold not-italic text-note">assumed from {provenance} — verify</p>
     ) : (
-      <p className="text-xs text-emerald-700">from {provenance}</p>
+      <p className="field__hint m-0 text-xs not-italic text-pass">from {provenance}</p>
     );
   }
-  return <p className="text-xs text-muted-foreground/70">{fallback}</p>;
+  return <p className="field__hint m-0 text-xs">{fallback}</p>;
 }

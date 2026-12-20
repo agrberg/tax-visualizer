@@ -217,9 +217,7 @@ export function OrdinaryTower({ result }: Props) {
         )}
 
         {grossOrdinary === 0 && (
-          <div className="absolute inset-x-0 top-2 p-2 text-center text-[11px] text-muted-foreground">
-            No ordinary income
-          </div>
+          <div className="absolute inset-x-0 top-2 p-2 text-center text-[11px] text-ink-muted">No ordinary income</div>
         )}
       </TowerColumn>
 
@@ -228,20 +226,20 @@ export function OrdinaryTower({ result }: Props) {
         <div className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-sm border border-dashed border-neutral-400 bg-neutral-200" aria-hidden />
           <span>{deductionLabel}</span>
-          <span className="ml-auto text-muted-foreground">{formatCurrency(deduction)}</span>
+          <span className="ml-auto text-ink-muted">{formatCurrency(deduction)}</span>
         </div>
         {spilledToGains > 0 && (
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm border border-dashed border-violet-500/60 bg-violet-200" aria-hidden />
             <span>→ shields gains</span>
-            <span className="ml-auto text-muted-foreground">{formatCurrency(spilledToGains)}</span>
+            <span className="ml-auto text-ink-muted">{formatCurrency(spilledToGains)}</span>
           </div>
         )}
         {unusedDeduction > 0 && (
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-sm border border-dashed border-neutral-300 bg-neutral-100" aria-hidden />
             <span>Deduction unused</span>
-            <span className="ml-auto text-muted-foreground">{formatCurrency(unusedDeduction)}</span>
+            <span className="ml-auto text-ink-muted">{formatCurrency(unusedDeduction)}</span>
           </div>
         )}
         {grossLayers.map((layer) => {

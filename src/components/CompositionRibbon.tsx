@@ -187,13 +187,13 @@ export function CompositionRibbon({ result }: Props) {
         </div>
       </div>
 
-      <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
+      <div className="mt-1 flex justify-between text-[10px] text-ink-muted">
         <span>Income {formatCurrency(totalIncome)}</span>
         <span>{hasTax ? `Tax ${formatCurrency(totalTax)}` : 'No tax'}</span>
       </div>
 
       {hasTax && (
-        <p className="mt-2 text-[10px] text-muted-foreground">
+        <p className="mt-2 text-[10px] text-ink-muted">
           A ribbon that narrows from Income to Tax pays a below-average rate; one that widens pays above.
         </p>
       )}

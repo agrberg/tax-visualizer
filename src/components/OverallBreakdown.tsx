@@ -47,7 +47,7 @@ export function OverallBreakdown({ result }: Props) {
           ))}
         </tbody>
         <tfoot>
-          <tr className="border-t border-border font-medium">
+          <tr className="border-t border-rule font-medium">
             <td className="py-0.5 pr-3">Total</td>
             <td className="py-0.5 pr-3 text-right tabular-nums">{formatCurrency(result.totalTax)}</td>
             <td className="py-0.5 text-right tabular-nums">{formatPercent(result.effectiveRate, 1)}</td>
@@ -77,15 +77,14 @@ export function OverallBreakdown({ result }: Props) {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm font-medium">{hasTax ? 'Income & tax composition' : 'Income composition'}</div>
             {hasTax && (
-              <div className="inline-flex w-fit rounded-md border p-0.5 text-xs">
+              <div className="inline-flex w-fit gap-1">
                 {COMPOSITION_VIEWS.map((o) => (
                   <button
                     key={o.value}
                     type="button"
                     onClick={() => setView(o.value)}
-                    className={`rounded px-2 py-1 transition-colors ${
-                      view === o.value ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'
-                    }`}
+                    className="button px-2 py-1 text-xs"
+                    aria-pressed={view === o.value}
                   >
                     {o.label}
                   </button>
@@ -101,54 +100,54 @@ export function OverallBreakdown({ result }: Props) {
       )}
 
       {/* per-source table */}
-      <table className="w-full text-xs sm:text-sm">
+      <table className="ledger-table">
         <thead>
-          <tr className="text-left text-xs text-muted-foreground">
-            <th className="pb-1 font-medium">Source</th>
-            <th className="pb-1 pl-2 text-right font-medium sm:pl-3">Amount</th>
-            <th className="pb-1 pl-2 text-right font-medium sm:pl-3">Tax</th>
-            <th className="pb-1 pl-2 text-right font-medium sm:pl-3">Take-home</th>
-            <th className="pb-1 pl-2 text-right font-medium sm:pl-3">Eff. rate</th>
+          <tr>
+            <th>Source</th>
+            <th className="num">Amount</th>
+            <th className="num">Tax</th>
+            <th className="num">Take-home</th>
+            <th className="num">Eff. rate</th>
           </tr>
         </thead>
         <tbody>
           {segments.length === 0 && (
             <tr>
-              <td colSpan={5} className="py-3 text-center text-muted-foreground">
+              <td colSpan={5} className="text-center text-ink-muted">
                 Enter income to see the breakdown.
               </td>
             </tr>
           )}
           {segments.map((s) => (
-            <tr key={s.key} className="border-t">
-              <td className="py-1.5">
+            <tr key={s.key}>
+              <td>
                 <span className="flex items-center gap-1.5">
                   <Swatch colors={s.colors} />
                   {s.short}
                 </span>
               </td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatCurrency(s.amount)}</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatCurrency(s.tax)}</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatCurrency(s.amount - s.tax)}</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatPercent(s.effectiveRate, 1)}</td>
+              <td className="num">{formatCurrency(s.amount)}</td>
+              <td className="num">{formatCurrency(s.tax)}</td>
+              <td className="num">{formatCurrency(s.amount - s.tax)}</td>
+              <td className="num">{formatPercent(s.effectiveRate, 1)}</td>
             </tr>
           ))}
         </tbody>
         {segments.length > 0 && (
           <tfoot>
-            <tr className="border-t-2 font-medium">
-              <td className="py-1.5">Total</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatCurrency(total)}</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatCurrency(result.totalTax)}</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatCurrency(takeHome)}</td>
-              <td className="py-1.5 pl-2 text-right tabular-nums sm:pl-3">{formatPercent(result.effectiveRate, 1)}</td>
+            <tr className="font-bold [&>*]:border-b-0 [&>*]:border-t-2 [&>*]:border-t-ink">
+              <td>Total</td>
+              <td className="num">{formatCurrency(total)}</td>
+              <td className="num">{formatCurrency(result.totalTax)}</td>
+              <td className="num">{formatCurrency(takeHome)}</td>
+              <td className="num">{formatPercent(result.effectiveRate, 1)}</td>
             </tr>
           </tfoot>
         )}
       </table>
 
       {sourceTaxIncludesSurcharges && (
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-xs text-ink-muted">
           Each source's <span className="font-medium">Tax</span> is by income source — it includes the payroll tax
           (FICA) and surtaxes attributed to it (e.g. FICA on wages), so it is more than income tax alone. Hover{' '}
           <span className="font-medium">Total tax</span> to see the split by kind of tax.
@@ -156,7 +155,7 @@ export function OverallBreakdown({ result }: Props) {
       )}
 
       {segments.some((s) => s.key === 'ordinaryInvestment') && (
-        <p className="text-[10px] text-muted-foreground">
+        <p className="text-xs text-ink-muted">
           Interest, non-qualified dividends, and short-term gains are all ordinary income taxed identically — grouped
           here. Any per-source rate differences reflect stacking order, not the tax treatment.
         </p>
@@ -178,7 +177,7 @@ function CapitalLossNote({ capitalGains }: { capitalGains: TaxResult['capitalGai
   const deduction = capitalGains.lossDeduction;
   if (deduction <= 0 && carryover <= 0) return null;
   return (
-    <p className="text-[10px] text-muted-foreground">
+    <p className="text-xs text-ink-muted">
       Your capital gains net to a loss.{' '}
       {deduction > 0 ? (
         <>
@@ -209,11 +208,11 @@ function Stat({
   emphasis?: boolean;
 }) {
   const card = (
-    <div className={`flex h-full flex-col rounded-lg border p-2 sm:p-3 ${tooltip ? 'cursor-pointer' : ''}`}>
-      <div className="text-xs text-muted-foreground">
+    <div className={`flex h-full flex-col border p-2 sm:p-3 ${tooltip ? 'cursor-pointer' : ''}`}>
+      <div className="text-xs text-ink-muted">
         {label}
         {tooltip && (
-          <span aria-hidden className="ml-1 text-muted-foreground/60">
+          <span aria-hidden className="ml-1 text-ink-muted">
             ⓘ
           </span>
         )}

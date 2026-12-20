@@ -55,7 +55,7 @@ export class ErrorBoundary extends Component<Props, State> {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
         <h1 className="text-lg font-semibold">Something went wrong</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm text-ink-muted">
           The visualizer hit an unexpected error. Saved input may be corrupted — resetting it usually fixes this. Your
           saved scenarios are kept.
         </p>
@@ -70,7 +70,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <button
             type="button"
             onClick={this.handleResetAll}
-            className="mt-3 text-xs text-muted-foreground underline underline-offset-2"
+            className="button button--quiet mt-3 text-xs text-ink-muted underline underline-offset-2"
           >
             Delete saved scenarios too &amp; reload
           </button>

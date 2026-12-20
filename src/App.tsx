@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { PartHeader, SiteHeader, ThemeToggle } from 'ledger-theme';
 import { IncomeForm } from './components/IncomeForm';
 import { ImportReturn } from './components/ImportReturn';
 import { ScenarioManager } from './components/ScenarioManager';
@@ -8,7 +9,6 @@ import { CapitalGainsTower } from './components/CapitalGainsTower';
 import { OverallBreakdown } from './components/OverallBreakdown';
 import { MarginalNextDollar } from './components/MarginalNextDollar';
 import { SurchargeIndicators } from './components/SurchargeIndicators';
-import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card';
 import { calculateTax } from './tax/calculate';
 import { DEFAULT_TAX_YEAR, taxTablesFor } from './tax/years';
 import { axisMaxFor } from './components/tower';
@@ -62,22 +62,20 @@ function App() {
   const axisMax = useMemo(() => axisMaxFor(result), [result]);
 
   return (
-    <div className="mx-auto max-w-7xl overflow-x-clip px-4 py-6 sm:py-8">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Federal Tax Bracket Visualizer</h1>
-        <p className="text-sm text-muted-foreground">
-          See how each dollar of income fills the ordinary and capital-gains brackets — and where the marginal cost of
-          the next dollar lands.
-        </p>
-      </header>
+    <>
+      <SiteHeader
+        heading="Federal Tax Bracket Visualizer"
+        subtitle="See how each dollar of income fills the ordinary and capital-gains brackets — and where the marginal cost of the next dollar lands."
+      >
+        <a href="https://github.com/agrberg/tax-visualizer">Source code</a>
+        <ThemeToggle />
+      </SiteHeader>
 
-      <div className="grid gap-4 sm:gap-6 lg:grid-cols-[320px_1fr]">
-        {/* inputs */}
-        <Card className="h-fit lg:sticky lg:top-6">
-          <CardHeader>
-            <CardTitle className="text-base">Your income</CardTitle>
-          </CardHeader>
-          <CardContent>
+      <main className="page max-w-7xl">
+        <div className="grid gap-x-8 lg:grid-cols-[20rem_1fr]">
+          {/* inputs */}
+          <section className="h-fit lg:sticky lg:top-6">
+            <PartHeader part="I" title="Your income" />
             <ImportReturn
               current={input}
               onApply={(next) => {
@@ -88,7 +86,7 @@ function App() {
             <div className="mt-6 border-t pt-4">
               <IncomeForm value={input} onChange={setInput} capitalGains={result.capitalGains} />
             </div>
-            <div className="mt-6 border-t pt-4">
+            <div className="mt-2 border-t pt-4">
               <ShareLinkButton input={input} />
             </div>
             <div className="mt-6 border-t pt-4">
@@ -99,61 +97,51 @@ function App() {
                 onLoad={setInput}
               />
             </div>
-          </CardContent>
-        </Card>
+          </section>
 
-        {/* visualization */}
-        <div className="space-y-4 sm:space-y-6">
-          <Card>
-            <CardHeader className="px-4 sm:px-6">
-              <CardTitle className="text-base">Where your income goes</CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-6">
+          {/* visualization */}
+          <div className="min-w-0">
+            <section>
+              <PartHeader part="II" title="Where your income goes" />
               <div className="grid gap-8 xl:grid-cols-[1fr_18rem]">
                 <div>
                   <div className="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:gap-6">
                     <OrdinaryTower result={result} />
                     <CapitalGainsTower result={result} axisMax={axisMax} />
                   </div>
-                  <p className="mt-4 text-center text-xs text-muted-foreground">
+                  <p className="mt-4 text-center text-xs text-ink-muted">
                     Hover or tap any slice for its per-bracket breakdown.
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="font-chrome text-xs font-semibold uppercase tracking-wide text-ink-muted">
                     Payroll tax &amp; surtaxes
                   </div>
                   <SurchargeIndicators surcharges={result.federal.surcharges} />
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            </section>
 
-          <Card>
-            <CardHeader className="px-4 sm:px-6">
-              <CardTitle className="text-base">Marginal cost of the next dollar</CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-6">
+            <section>
+              <PartHeader part="III" title="Marginal cost of the next dollar" />
               <MarginalNextDollar result={result} />
-            </CardContent>
-          </Card>
+            </section>
 
-          <Card>
-            <CardHeader className="px-4 sm:px-6">
-              <CardTitle className="text-base">Overall breakdown</CardTitle>
-            </CardHeader>
-            <CardContent className="px-4 sm:px-6">
+            <section>
+              <PartHeader part="IV" title="Overall breakdown" />
               <OverallBreakdown result={result} />
-            </CardContent>
-          </Card>
+            </section>
+          </div>
         </div>
-      </div>
+      </main>
 
-      <footer className="mt-8 text-center text-xs text-muted-foreground">
-        Estimates for education, not tax advice. Federal only; excludes state tax, credits, and many deductions.{' '}
-        {result.taxYear} figures per {taxTablesFor(input.taxYear).source}.
+      <footer className="site-footer">
+        <p className="m-0">
+          Estimates for education, not tax advice. Federal only; excludes state tax, credits, and many deductions.{' '}
+          {result.taxYear} figures per {taxTablesFor(input.taxYear).source}.
+        </p>
       </footer>
-    </div>
+    </>
   );
 }
 

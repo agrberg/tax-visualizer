@@ -2,6 +2,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { ledgerTheme } from 'ledger-theme/vite';
 
 const CONTENT_SECURITY_POLICY = "default-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'";
 
@@ -24,7 +25,7 @@ function contentSecurityPolicy(): Plugin {
 export default defineConfig({
   // Set for GitHub Pages project site; switch to '/' for a custom domain.
   base: '/tax-visualizer/',
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  plugins: [react(), tailwindcss(), ledgerTheme(), contentSecurityPolicy()],
   test: {
     // Pure-logic tests stay in the node env (untouched); component tests (.test.tsx)
     // run under jsdom with the DOM setup file. Split as projects so neither disturbs

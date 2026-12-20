@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { cn } from '../lib/utils';
 import { MoneyInput } from './MoneyInput';
 import { taxTablesFor } from '../tax/years';
 import { formatCurrency } from '../tax/format';
@@ -16,7 +15,7 @@ interface DeductionControlProps {
  * Choose between the standard deduction (default) and an itemized amount. A two-segment radio
  * group ("Standard" / "Itemized") backed by native radios for single-select semantics and
  * arrow-key navigation. Standard shows the amount as help text; Itemized swaps in a MoneyInput
- * pre-seeded with the standard amount. The text and input share a height (min-h-9, matching
+ * pre-seeded with the standard amount. The text and input share a height (min-h-10, matching
  * the input) so toggling between them doesn't shift the layout.
  *
  * Domain note: the standard deduction is a floor every filer can take, so itemizing only helps
@@ -34,27 +33,15 @@ export function DeductionControl({ value, onChange, filingStatus, taxYear }: Ded
   const isItemized = value !== null;
 
   const segment = (label: string, active: boolean, onSelect: () => void) => (
-    <label className="flex-1">
-      <input type="radio" name={groupName} className="peer sr-only" checked={active} onChange={onSelect} />
-      <span
-        className={cn(
-          'block cursor-pointer px-3 py-1.5 text-center text-sm transition-colors',
-          'peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-inset',
-          active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-accent',
-        )}
-      >
-        {label}
-      </span>
+    <label className="button toggle flex-1 justify-center">
+      <input type="radio" name={groupName} checked={active} onChange={onSelect} />
+      {label}
     </label>
   );
 
   return (
     <div className="space-y-2">
-      <div
-        role="radiogroup"
-        aria-label="Deduction type"
-        className="flex overflow-hidden rounded-md border border-input"
-      >
+      <div role="radiogroup" aria-label="Deduction type" className="flex gap-2">
         {segment('Standard', !isItemized, () => onChange(null))}
         {segment('Itemized', isItemized, () => onChange(standardAmount))}
       </div>
@@ -67,7 +54,7 @@ export function DeductionControl({ value, onChange, filingStatus, taxYear }: Ded
           onChange={onChange}
         />
       ) : (
-        <p className="flex min-h-9 items-center text-xs text-muted-foreground">
+        <p className="m-0 flex min-h-10 items-center text-xs text-ink-muted">
           Standard deduction: {formatCurrency(standardAmount)}
         </p>
       )}
