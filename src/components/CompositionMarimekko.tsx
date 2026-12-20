@@ -53,12 +53,12 @@ export function CompositionMarimekko({ result }: Props) {
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between">
-        <div className="text-xs text-muted-foreground">Share of income vs. share of tax</div>
-        <div className="text-[10px] text-muted-foreground">width = income · height = tax ÷ income</div>
+        <div className="text-xs text-ink-muted">Share of income vs. share of tax</div>
+        <div className="text-[10px] text-ink-muted">width = income · height = tax ÷ income</div>
       </div>
 
       <div
-        className="relative flex h-28 w-full overflow-hidden rounded-md border bg-muted/30"
+        className="relative flex h-28 w-full overflow-hidden rounded-md border bg-paper-raised"
         onMouseMove={tip.onMove}
         onMouseLeave={() => {
           tip.onLeave();
@@ -126,7 +126,7 @@ export function CompositionMarimekko({ result }: Props) {
         })}
       </div>
 
-      <div className="mt-1 text-[10px] text-muted-foreground">
+      <div className="mt-1 text-[10px] text-ink-muted">
         Above the line = a bigger share of your tax than of your income.
       </div>
 
