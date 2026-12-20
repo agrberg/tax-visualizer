@@ -1,7 +1,6 @@
 import { type ReactNode } from 'react';
-import { Info } from 'lucide-react';
+import { Field } from 'ledger-theme';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { Label } from './ui/label';
 import { MoneyInput } from './MoneyInput';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '../tax/filingStatus';
@@ -24,6 +23,9 @@ interface IncomeFormProps {
   capitalGains: TaxResult['capitalGains'];
 }
 
+const FIELDSET = 'm-0 mb-2 min-w-0 border-0 p-0';
+const LEGEND = 'mb-3 p-0 font-chrome text-xs font-semibold uppercase tracking-wide text-ink-muted';
+
 function MoneyField({
   source,
   value,
@@ -35,16 +37,16 @@ function MoneyField({
 }) {
   const meta = SOURCE_META[source];
   return (
-    <div className="space-y-1.5">
-      <div className="flex items-center gap-1.5">
+    <div className="field">
+      <div className="flex items-center gap-2">
         <span className={`size-2.5 rounded-full ${meta.swatch}`} aria-hidden />
-        <Label htmlFor={source} className="text-sm">
+        <label htmlFor={source} className="field__label">
           {meta.label}
-        </Label>
+        </label>
         <Popover>
           <PopoverTrigger asChild>
-            <button type="button" className="text-muted-foreground" aria-label={`About ${meta.label}`}>
-              <Info className="size-3.5" />
+            <button type="button" className="help-term text-xs text-ink-muted" aria-label={`About ${meta.label}`}>
+              About
             </button>
           </PopoverTrigger>
           <PopoverContent className="max-w-60 text-xs">{meta.hint}</PopoverContent>
@@ -57,7 +59,7 @@ function MoneyField({
         onChange={onChange}
         describedBy={`${source}-hint`}
       />
-      {/* Same copy as the ⓘ popover, exposed to assistive tech on focus (the popover
+      {/* Same copy as the About popover, exposed to assistive tech on focus (the popover
           content isn't in the DOM until opened). */}
       <span id={`${source}-hint`} className="sr-only">
         {meta.hint}
@@ -111,8 +113,8 @@ function CapitalNettingNote({ capitalGains }: { capitalGains: TaxResult['capital
   }
 
   return (
-    <div role="note" className="space-y-1 rounded-md bg-muted/60 p-2.5 text-xs text-muted-foreground">
-      <p className="font-medium text-foreground">Capital gains netted</p>
+    <div role="note" className="field-readout space-y-1 text-xs">
+      <p className="font-semibold">Capital gains netted</p>
       {body}
     </div>
   );
@@ -122,61 +124,55 @@ export function IncomeForm({ value, onChange, capitalGains }: IncomeFormProps) {
   const set = (patch: Partial<TaxInput>) => onChange({ ...value, ...patch });
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1.5">
-        <Label htmlFor="taxYear" className="text-sm">
-          Tax year
-        </Label>
-        <Select value={String(value.taxYear)} onValueChange={(v) => set({ taxYear: Number(v) })}>
-          <SelectTrigger id="taxYear" className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {AVAILABLE_YEARS.map((y) => (
-              <SelectItem key={y} value={String(y)}>
-                {y}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+    <div>
+      <Field label="Tax year">
+        {(control) => (
+          <Select value={String(value.taxYear)} onValueChange={(v) => set({ taxYear: Number(v) })}>
+            <SelectTrigger {...control}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {AVAILABLE_YEARS.map((y) => (
+                <SelectItem key={y} value={String(y)}>
+                  {y}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </Field>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="filingStatus" className="text-sm">
-          Filing status
-        </Label>
-        <Select
-          value={value.filingStatus}
-          onValueChange={(v) => {
-            if (isFilingStatus(v)) set({ filingStatus: v });
-          }}
-        >
-          <SelectTrigger id="filingStatus" className="w-full">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {FILING_STATUSES.map((s) => (
-              <SelectItem key={s} value={s}>
-                {FILING_STATUS_LABELS[s]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <Field label="Filing status">
+        {(control) => (
+          <Select
+            value={value.filingStatus}
+            onValueChange={(v) => {
+              if (isFilingStatus(v)) set({ filingStatus: v });
+            }}
+          >
+            <SelectTrigger {...control}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {FILING_STATUSES.map((s) => (
+                <SelectItem key={s} value={s}>
+                  {FILING_STATUS_LABELS[s]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </Field>
 
-      <fieldset className="space-y-4">
-        <legend className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Ordinary income (marginal rates)
-        </legend>
+      <fieldset className={FIELDSET}>
+        <legend className={LEGEND}>Ordinary income (marginal rates)</legend>
         {ORDINARY_SOURCES.map((f) => (
           <MoneyField key={f} source={f} value={value[f]} onChange={(n) => set({ [f]: n })} />
         ))}
       </fieldset>
 
-      <fieldset className="space-y-4">
-        <legend className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Preferential income (0 / 15 / 20%)
-        </legend>
+      <fieldset className={FIELDSET}>
+        <legend className={LEGEND}>Preferential income (0 / 15 / 20%)</legend>
         {PREFERENTIAL_SOURCES.map((f) => (
           <MoneyField key={f} source={f} value={value[f]} onChange={(n) => set({ [f]: n })} />
         ))}
@@ -184,8 +180,8 @@ export function IncomeForm({ value, onChange, capitalGains }: IncomeFormProps) {
 
       <CapitalNettingNote capitalGains={capitalGains} />
 
-      <fieldset className="space-y-4">
-        <legend className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Deductions</legend>
+      <fieldset className={FIELDSET}>
+        <legend className={LEGEND}>Deductions</legend>
         <DeductionControl
           value={value.deduction}
           onChange={(d) => set({ deduction: d })}

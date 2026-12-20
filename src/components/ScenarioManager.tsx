@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SavedScenarios } from './SavedScenarios';
 import { Modal } from './ui/modal';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
-import { Label } from './ui/label';
 import { loadScenarios, saveScenarios } from '../storage';
 import { hasScenario, normalizeName, saveScenario, removeScenario, renameScenario, type Scenarios } from '../scenarios';
 import type { TaxInput } from '../tax/types';
@@ -134,30 +131,31 @@ export function ScenarioManager({ input, selectedName, onSelectedNameChange, onL
         onUpdate={handleUpdate}
       />
 
-      <Modal open={dialog !== null} onClose={closeDialog} labelledBy="scenario-dialog-title" className="max-w-sm">
+      <Modal open={dialog !== null} onClose={closeDialog} labelledBy="scenario-dialog-title">
         {dialog && (
           <div className="space-y-4">
-            <h2 id="scenario-dialog-title" className="text-base font-medium">
+            <h2 id="scenario-dialog-title" className="dialog__title">
               {DIALOG_TITLE[dialog.kind]}
             </h2>
 
             {dialog.kind === 'overwrite' && (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-ink-muted">
                 A scenario named “{dialog.name}” already exists. Replace it with the current inputs?
               </p>
             )}
             {dialog.kind === 'update' && (
-              <p className="text-sm text-muted-foreground">Replace “{dialog.name}” with the current inputs?</p>
+              <p className="text-sm text-ink-muted">Replace “{dialog.name}” with the current inputs?</p>
             )}
             {dialog.kind === 'delete' && (
-              <p className="text-sm text-muted-foreground">Delete “{dialog.name}”? This can’t be undone.</p>
+              <p className="text-sm text-ink-muted">Delete “{dialog.name}”? This can’t be undone.</p>
             )}
             {dialog.kind === 'rename' && (
-              <div className="space-y-1.5">
-                <Label htmlFor="scenario-rename" className="text-sm">
+              <div className="field m-0">
+                <label htmlFor="scenario-rename" className="field__label">
                   New name
-                </Label>
-                <Input
+                </label>
+                <input
+                  className="field__input"
                   id="scenario-rename"
                   autoFocus
                   value={renameValue}
@@ -167,26 +165,25 @@ export function ScenarioManager({ input, selectedName, onSelectedNameChange, onL
                   }}
                 />
                 {renameCollision && (
-                  <p className="text-xs text-amber-700">
+                  <p className="field__error">
                     A scenario named “{renameNormalized}” already exists — renaming will overwrite it.
                   </p>
                 )}
               </div>
             )}
 
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1" onClick={closeDialog}>
+            <div className="dialog__actions">
+              <button type="button" className="button" onClick={closeDialog}>
                 Cancel
-              </Button>
-              <Button
-                variant={dialog.kind === 'delete' ? 'destructive' : 'default'}
-                size="sm"
-                className="flex-1"
+              </button>
+              <button
+                type="button"
+                className={`button ${dialog.kind === 'delete' ? 'border-fail text-fail' : 'font-semibold'}`}
                 disabled={dialog.kind === 'rename' && !renameValid}
                 onClick={confirmDialog}
               >
                 {CONFIRM_LABEL[dialog.kind]}
-              </Button>
+              </button>
             </div>
           </div>
         )}
