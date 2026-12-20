@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
-import { compositionSegments, formatCurrency, formatPercent, taxComponents } from '@/tax/format';
-import type { TaxResult } from '@/tax/types';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { compositionSegments, formatCurrency, formatPercent, taxComponents } from '../tax/format';
+import type { TaxResult } from '../tax/types';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { CompositionRibbon } from './CompositionRibbon';
 import { CompositionMarimekko } from './CompositionMarimekko';
 import { Swatch } from './TowerParts';

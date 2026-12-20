@@ -1,12 +1,12 @@
 import { type ReactNode } from 'react';
 import { Info } from 'lucide-react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Label } from '@/components/ui/label';
-import { MoneyInput } from '@/components/MoneyInput';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '@/tax/filingStatus';
-import { AVAILABLE_YEARS } from '@/tax/years';
-import { SOURCE_META, formatCurrency } from '@/tax/format';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { Label } from './ui/label';
+import { MoneyInput } from './MoneyInput';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '../tax/filingStatus';
+import { AVAILABLE_YEARS } from '../tax/years';
+import { SOURCE_META, formatCurrency } from '../tax/format';
 import {
   allowsNegativeAmount,
   ORDINARY_SOURCES,
@@ -14,8 +14,8 @@ import {
   type IncomeSource,
   type TaxInput,
   type TaxResult,
-} from '@/tax/types';
-import { DeductionControl } from '@/components/DeductionControl';
+} from '../tax/types';
+import { DeductionControl } from './DeductionControl';
 
 interface IncomeFormProps {
   value: TaxInput;

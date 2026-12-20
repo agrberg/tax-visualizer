@@ -1,5 +1,5 @@
-import type { OrdinaryBracket, TaxResult } from '@/tax/types';
-import { taxTablesFor } from '@/tax/years';
+import type { OrdinaryBracket, TaxResult } from '../tax/types';
+import { taxTablesFor } from '../tax/years';
 
 /** Fixed pixel height of a tower column; segment heights are a fraction of this. */
 export const TOWER_HEIGHT = 440;

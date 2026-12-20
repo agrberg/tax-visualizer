@@ -1,5 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { clearStoredData, clearStoredInput } from '@/storage';
+import { clearStoredData, clearStoredInput } from '../storage';
 
 interface Props {
   children: ReactNode;

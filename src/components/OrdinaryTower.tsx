@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { taxTablesFor } from '@/tax/years';
-import { SOURCE_META, formatCurrency, formatPercent, wagesBracketFill } from '@/tax/format';
-import { ORDINARY_SOURCES, type IncomeSource, type TaxResult } from '@/tax/types';
+import { taxTablesFor } from '../tax/years';
+import { SOURCE_META, formatCurrency, formatPercent, wagesBracketFill } from '../tax/format';
+import { ORDINARY_SOURCES, type IncomeSource, type TaxResult } from '../tax/types';
 import { marginalOrdinaryIdx, nextOrdinaryBracket, ordinaryAxisMaxFor, pct, tall } from './tower';
 import {
   BracketBreakdown,

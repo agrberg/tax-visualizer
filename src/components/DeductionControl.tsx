@@ -1,9 +1,9 @@
 import { useId } from 'react';
-import { cn } from '@/lib/utils';
-import { MoneyInput } from '@/components/MoneyInput';
-import { taxTablesFor } from '@/tax/years';
-import { formatCurrency } from '@/tax/format';
-import type { FilingStatus } from '@/tax/types';
+import { cn } from '../lib/utils';
+import { MoneyInput } from './MoneyInput';
+import { taxTablesFor } from '../tax/years';
+import { formatCurrency } from '../tax/format';
+import type { FilingStatus } from '../tax/types';
 
 interface DeductionControlProps {
   value: number | null;

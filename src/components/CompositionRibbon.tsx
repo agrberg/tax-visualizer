@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { blendBackground, compositionSegments, formatCurrency, formatPercent } from '@/tax/format';
-import type { TaxResult } from '@/tax/types';
+import { blendBackground, compositionSegments, formatCurrency, formatPercent } from '../tax/format';
+import type { TaxResult } from '../tax/types';
 import { CompositionTooltip, HoverTooltip } from './TowerParts';
 import { useTooltip } from './use-tooltip';
 

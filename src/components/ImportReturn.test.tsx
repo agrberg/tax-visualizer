@@ -2,11 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ImportReturn } from './ImportReturn';
-import type { ParsedReturn } from '@/import/parsedReturn';
-import { makeInput } from '@/tax/testUtils';
+import type { ParsedReturn } from '../import/parsedReturn';
+import { makeInput } from '../tax/testUtils';
 
-vi.mock('@/import/parse1040', () => ({ parse1040: vi.fn() }));
-import { parse1040 } from '@/import/parse1040';
+vi.mock('../import/parse1040', () => ({ parse1040: vi.fn() }));
+import { parse1040 } from '../import/parse1040';
 
 const mockParse = vi.mocked(parse1040);
 

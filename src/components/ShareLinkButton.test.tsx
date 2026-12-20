@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ShareLinkButton } from './ShareLinkButton';
-import { shareHash } from '@/shareLink';
-import { makeInput } from '@/tax/testUtils';
+import { shareHash } from '../shareLink';
+import { makeInput } from '../tax/testUtils';
 
 let writeText: ReturnType<typeof vi.fn>;
 let originalClipboard: PropertyDescriptor | undefined;

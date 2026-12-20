@@ -2,18 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { OverallBreakdown } from './OverallBreakdown';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { calculateTax } from '@/tax/calculate';
-import type { TaxInput } from '@/tax/types';
-import { makeInput } from '@/tax/testUtils';
+import { calculateTax } from '../tax/calculate';
+import type { TaxInput } from '../tax/types';
+import { makeInput } from '../tax/testUtils';
 
 // OverallBreakdown renders the engine's output, so drive it with a real TaxResult.
 function renderBreakdown(taxInput: TaxInput) {
-  return render(
-    <TooltipProvider>
-      <OverallBreakdown result={calculateTax(taxInput)} />
-    </TooltipProvider>,
-  );
+  return render(<OverallBreakdown result={calculateTax(taxInput)} />);
 }
 
 // Marimekko-only copy — a stable signal for which composition view is showing.

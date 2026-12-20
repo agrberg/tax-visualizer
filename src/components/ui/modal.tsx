@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { cn } from '@/lib/utils';
-import { ModalContainerContext } from '@/components/ui/modal-context';
+import { cn } from '../../lib/utils';
+import { ModalContainerContext } from './modal-context';
 
 interface ModalProps {
   open: boolean;

@@ -1,7 +1,7 @@
 import { Lightbulb } from 'lucide-react';
-import { formatCurrency, formatRatePercent } from '@/tax/format';
-import type { SurchargeResult } from '@/tax/types';
-import { cn } from '@/lib/utils';
+import { formatCurrency, formatRatePercent } from '../tax/format';
+import type { SurchargeResult } from '../tax/types';
+import { cn } from '../lib/utils';
 
 /** A labeled row in the calculation breakdown. */
 function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
