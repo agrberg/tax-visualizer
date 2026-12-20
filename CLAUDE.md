@@ -17,6 +17,8 @@ npm run format:check   # Prettier, check only (used in CI)
 npm test               # Vitest, run once
 npm run test:watch     # Vitest, watch mode
 npm run test:coverage  # Vitest with a V8 coverage report (no thresholds)
+npm run e2e            # Playwright smoke tests against the built site (CSP, no outside requests, PDF import)
+npm run e2e:a11y       # Informational axe accessibility scan (findings do not block CI)
 ```
 
 Run a single test file: `npx vitest run src/tax/engine.test.ts`

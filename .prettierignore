@@ -1,3 +1,5 @@
 dist
 coverage
 docs/superpowers
+test-results
+playwright-report
