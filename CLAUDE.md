@@ -25,7 +25,7 @@ Run a single test file: `npx vitest run src/tax/engine.test.ts`
 
 Before every commit, `npm run lint`, `npm run format:check`, and `npm test` must pass, and `npm run build` must pass when types or config changed. CI runs the same checks on pull requests, and the deploy workflow runs format, lint, and tests on pushes to `main`.
 
-Node 26 required (pinned in `.tool-versions`).
+The Node version is pinned in `.tool-versions`.
 
 ## Git worktrees
 

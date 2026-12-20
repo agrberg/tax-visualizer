@@ -33,7 +33,7 @@ backend. Inputs and saved scenarios persist to `localStorage`.
 
 ## Getting started
 
-Prerequisites: **Node.js 24** (pinned in `.tool-versions`; CI uses the same) and npm.
+Prerequisites: Node.js and npm, at the Node version in `.tool-versions` (also `engines` in `package.json`).
 
 ```bash
 git clone <repo-url>
