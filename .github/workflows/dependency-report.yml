@@ -1,0 +1,36 @@
+name: Dependency report
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+      - run: npm ci
+      # Findings go to the job summary. On a pull request the job always passes; on the weekly run a
+      # vulnerability fails the job so GitHub emails the repository owner.
+      - run: |
+          {
+            echo '## npm outdated'
+            echo '```'
+            npm outdated || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - run: npm audit
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
