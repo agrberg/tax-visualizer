@@ -96,7 +96,7 @@ export function MarginalNextDollar({ result }: { result: TaxResult }) {
         return (
           <div key={s.key} className="py-4 first:pt-0 last:pb-0">
             <div className="mb-1.5 flex items-start justify-between gap-2">
-              <span className="flex items-center gap-2 text-sm font-medium">
+              <span className="flex items-center gap-0.5 text-sm font-medium">
                 {meta.label}
                 <Popover>
                   <PopoverTrigger asChild>
