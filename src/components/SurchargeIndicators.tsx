@@ -28,7 +28,7 @@ function NiitCalc({ s }: { s: SurchargeResult }) {
               label={`Taxed — lesser (${lesserIsNii ? 'net inv. income' : 'MAGI over threshold'})`}
               value={formatCurrency(s.taxedAmount)}
             />
-            <Row label={`NIIT (${formatRatePercent(s.rate)})`} value={`+${formatCurrency(s.amount, true)}`} strong />
+            <Row label={`NIIT (${formatRatePercent(s.rate)})`} value={formatCurrency(s.amount)} strong />
           </>
         )}
       </dl>
@@ -48,11 +48,7 @@ function MedicareCalc({ s }: { s: SurchargeResult }) {
         <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
         <Row label={`Over ${formatCurrency(s.threshold)} threshold`} value={formatCurrency(s.incomeOverThreshold)} />
         {s.applies && (
-          <Row
-            label={`Add'l Medicare (${formatRatePercent(s.rate)})`}
-            value={`+${formatCurrency(s.amount, true)}`}
-            strong
-          />
+          <Row label={`Add'l Medicare (${formatRatePercent(s.rate)})`} value={formatCurrency(s.amount)} strong />
         )}
       </dl>
       {!s.applies && <p className="mt-1.5 text-xs text-ink-muted">Wages are under the threshold — no surtax.</p>}
@@ -73,11 +69,7 @@ function SocialSecurityCalc({ s }: { s: SurchargeResult }) {
             {s.incomeOverThreshold > 0 && (
               <Row label="Above cap (untaxed)" value={formatCurrency(s.incomeOverThreshold)} />
             )}
-            <Row
-              label={`Social Security (${formatRatePercent(s.rate)})`}
-              value={`+${formatCurrency(s.amount, true)}`}
-              strong
-            />
+            <Row label={`Social Security (${formatRatePercent(s.rate)})`} value={formatCurrency(s.amount)} strong />
           </>
         )}
       </dl>
@@ -92,9 +84,7 @@ function MedicareBaseCalc({ s }: { s: SurchargeResult }) {
     <>
       <dl className="mt-1.5 space-y-0.5 text-xs">
         <Row label="Wages" value={formatCurrency(s.incomeMeasured)} />
-        {s.applies && (
-          <Row label={`Medicare (${formatRatePercent(s.rate)})`} value={`+${formatCurrency(s.amount, true)}`} strong />
-        )}
+        {s.applies && <Row label={`Medicare (${formatRatePercent(s.rate)})`} value={formatCurrency(s.amount)} strong />}
       </dl>
       {!s.applies && <p className="mt-1.5 text-xs text-ink-muted">No wages — no Medicare tax.</p>}
     </>

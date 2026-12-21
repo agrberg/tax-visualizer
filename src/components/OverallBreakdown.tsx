@@ -68,7 +68,7 @@ export function OverallBreakdown({ result }: Props) {
         <Stat label="Total income" value={formatCurrency(total)} />
         <Stat label="Total tax" value={formatCurrency(result.totalTax)} tooltip={taxBreakout} />
         <Stat label="Take-home" value={formatCurrency(takeHome)} />
-        <Stat label="Weighted rate" value={formatPercent(result.effectiveRate, 1)} tooltip={taxBreakout} emphasis />
+        <Stat label="Weighted rate" value={formatPercent(result.effectiveRate, 1)} tooltip={taxBreakout} />
       </div>
 
       {/* income & tax composition — switch between the two views */}
@@ -196,17 +196,7 @@ function CapitalLossNote({ capitalGains }: { capitalGains: TaxResult['capitalGai
   );
 }
 
-function Stat({
-  label,
-  value,
-  tooltip,
-  emphasis = false,
-}: {
-  label: string;
-  value: string;
-  tooltip?: ReactNode;
-  emphasis?: boolean;
-}) {
+function Stat({ label, value, tooltip }: { label: string; value: string; tooltip?: ReactNode }) {
   const card = (
     <div className={`flex h-full flex-col border p-2 sm:p-3 ${tooltip ? 'cursor-pointer' : ''}`}>
       <div className="text-xs text-ink-muted">
@@ -215,11 +205,7 @@ function Stat({
           <span aria-hidden className="help-icon relative -top-px ml-1 size-3.5 align-middle text-ink-muted" />
         )}
       </div>
-      <div
-        className={`mt-auto pt-1 ${emphasis ? 'text-lg font-bold sm:text-xl' : 'text-base font-semibold sm:text-lg'}`}
-      >
-        {value}
-      </div>
+      <div className="mt-auto pt-1 text-base font-semibold sm:text-lg">{value}</div>
     </div>
   );
   if (!tooltip) return card;
