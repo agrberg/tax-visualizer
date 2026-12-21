@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import { Modal } from './modal';
+import { describe, it, expect } from 'vitest';
+import { render } from '@testing-library/react';
+import { Modal } from 'ledger-kit';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
 
 /**
@@ -20,11 +20,6 @@ function OpenSelect() {
     </Select>
   );
 }
-
-// The scroll-lock test mutates document.body; reset it so nothing leaks between tests.
-afterEach(() => {
-  document.body.style.overflow = '';
-});
 
 describe('Modal + Select portal wiring (regression: inert dropdown)', () => {
   // jsdom models neither the top layer nor `inert`, so it can't reproduce the
@@ -51,53 +46,5 @@ describe('Modal + Select portal wiring (regression: inert dropdown)', () => {
     // No modal → useModalContainer() is null → default body portal, not inside a dialog.
     expect(content!.closest('dialog')).toBeNull();
     expect(document.querySelector('dialog')).toBeNull();
-  });
-});
-
-describe('Modal lifecycle', () => {
-  it('opens the dialog and renders children when open flips true', () => {
-    const { rerender } = render(
-      <Modal open={false} onClose={() => {}}>
-        <p>Body content</p>
-      </Modal>,
-    );
-    const dialog = document.querySelector('dialog') as HTMLDialogElement;
-    expect(dialog.open).toBe(false);
-
-    rerender(
-      <Modal open onClose={() => {}}>
-        <p>Body content</p>
-      </Modal>,
-    );
-    expect(dialog.open).toBe(true);
-    expect(screen.getByText('Body content')).toBeInTheDocument();
-  });
-
-  it('calls onClose when the dialog emits its native close event', () => {
-    const onClose = vi.fn();
-    render(
-      <Modal open onClose={onClose}>
-        <p>x</p>
-      </Modal>,
-    );
-    const dialog = document.querySelector('dialog') as HTMLDialogElement;
-    dialog.dispatchEvent(new Event('close'));
-    expect(onClose).toHaveBeenCalledOnce();
-  });
-
-  it('locks body scroll while open and restores it on close', () => {
-    document.body.style.overflow = 'scroll';
-    const { rerender } = render(
-      <Modal open onClose={() => {}}>
-        <p>x</p>
-      </Modal>,
-    );
-    expect(document.body.style.overflow).toBe('hidden');
-    rerender(
-      <Modal open={false} onClose={() => {}}>
-        <p>x</p>
-      </Modal>,
-    );
-    expect(document.body.style.overflow).toBe('scroll');
   });
 });

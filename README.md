@@ -90,8 +90,8 @@ Change it to `/` if you deploy to a custom domain or a `user.github.io` root.
 - `src/components/` — the income form, the two towers, the marginal next-dollar view, the
   income/tax composition views, surcharge indicators, the overall breakdown, the share-link
   button, and the saved-scenarios panel.
-- `src/components/ui/` — the radix `Select` and `Popover` wrappers and the
-  native-`<dialog>` `Modal`, styled with `ledger-kit` classes.
+- `src/components/ui/` — the radix `Select` and `Popover` wrappers, styled with `ledger-kit` classes. Dialogs use
+  `ledger-kit`'s `Modal`.
 - `src/index.css` — imports Tailwind and `ledger-kit`, adds the per-theme
   `--color-src-*` income-source colors (`src/sourceColors.test.ts` checks each is at
   least 3:1 on both paper tones) and the radix `Select` styling.

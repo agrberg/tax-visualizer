@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Modal } from './ui/modal';
+import { Modal } from 'ledger-kit';
 import { MoneyInput } from './MoneyInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { SOURCE_META } from 'ledger-tax/tax/format';
