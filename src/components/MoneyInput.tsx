@@ -31,7 +31,7 @@ export function MoneyInput({
       allowNegative={allowNegative}
       prefix="$"
       placeholder="0"
-      className={className}
+      className={['field__input', className].filter(Boolean).join(' ')}
       aria-describedby={describedBy}
       aria-label={ariaLabel}
     />
