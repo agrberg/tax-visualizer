@@ -40,15 +40,17 @@ function MoneyField({
     <div className="field">
       <div className="flex items-center gap-2">
         <span className={`size-2.5 rounded-full ${meta.swatch}`} aria-hidden />
-        <label htmlFor={source} className="field__label">
-          {meta.label}
-        </label>
-        <Popover>
-          <PopoverTrigger asChild>
-            <button type="button" className="help-button" aria-label={`About ${meta.label}`} />
-          </PopoverTrigger>
-          <PopoverContent className="max-w-60 text-xs">{meta.hint}</PopoverContent>
-        </Popover>
+        <span className="flex items-center gap-0.5">
+          <label htmlFor={source} className="field__label">
+            {meta.label}
+          </label>
+          <Popover>
+            <PopoverTrigger asChild>
+              <button type="button" className="help-button" aria-label={`About ${meta.label}`} />
+            </PopoverTrigger>
+            <PopoverContent className="max-w-60 text-xs">{meta.hint}</PopoverContent>
+          </Popover>
+        </span>
       </div>
       <MoneyInput
         id={source}
