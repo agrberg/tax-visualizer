@@ -45,9 +45,7 @@ function MoneyField({
         </label>
         <Popover>
           <PopoverTrigger asChild>
-            <button type="button" className="help-term text-xs text-ink-muted" aria-label={`About ${meta.label}`}>
-              About
-            </button>
+            <button type="button" className="help-button" aria-label={`About ${meta.label}`} />
           </PopoverTrigger>
           <PopoverContent className="max-w-60 text-xs">{meta.hint}</PopoverContent>
         </Popover>
