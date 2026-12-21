@@ -24,6 +24,12 @@ describe('OverallBreakdown', () => {
     }
   });
 
+  it('marks the tiles that open an explanation with the kit info icon, not a text glyph', () => {
+    const { container } = renderBreakdown(makeInput({ wages: 100000 }));
+    expect(container.querySelectorAll('.help-icon')).toHaveLength(2);
+    expect(container.textContent).not.toContain('ⓘ');
+  });
+
   it('toggles composition views when there is tax', async () => {
     const user = userEvent.setup();
     renderBreakdown(makeInput({ wages: 100000 }));
