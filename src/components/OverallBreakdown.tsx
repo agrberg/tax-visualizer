@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { compositionSegments, formatCurrency, formatPercent, taxComponents } from '../tax/format';
-import type { TaxResult } from '../tax/types';
+import { compositionSegments, formatCurrency, formatPercent, taxComponents } from 'ledger-tax/tax/format';
+import type { TaxResult } from 'ledger-tax/tax/types';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import { CompositionRibbon } from './CompositionRibbon';
 import { CompositionMarimekko } from './CompositionMarimekko';

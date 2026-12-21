@@ -81,10 +81,11 @@ Change it to `/` if you deploy to a custom domain or a `user.github.io` root.
 
 ## Where things live
 
-- `src/tax/` — the pure tax engine. `calculate.ts` (`calculateTax`) orchestrates focused
+- `ledger-tax` (a git dependency; its `src/tax/`) — the pure tax engine. `calculate.ts` (`calculateTax`) orchestrates focused
   modules for classification, deductions, bracket math, surcharges, marginal cost, and
-  per-source attribution; `years/` holds the per-year tables and registry (adding a year:
-  [`src/tax/years/README.md`](src/tax/years/README.md)). The module-by-module map is in
+  per-source attribution; `years/` holds the per-year tables and registry (where each figure comes from:
+  [`docs/sources.md`](https://github.com/agrberg/ledger-tax/blob/main/docs/sources.md); adding a year:
+  [Add a tax year](https://github.com/agrberg/ledger-tax#add-a-tax-year)). The module-by-module map is in
   [`ARCHITECTURE.md`](ARCHITECTURE.md).
 - `src/components/` — the income form, the two towers, the marginal next-dollar view, the
   income/tax composition views, surcharge indicators, the overall breakdown, the share-link

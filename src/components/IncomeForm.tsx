@@ -3,18 +3,18 @@ import { Field } from 'ledger-kit';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { MoneyInput } from './MoneyInput';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
-import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '../tax/filingStatus';
-import { AVAILABLE_YEARS } from '../tax/years';
-import { SOURCE_META, formatCurrency } from '../tax/format';
+import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from 'ledger-tax/tax/filingStatus';
+import { AVAILABLE_YEARS } from 'ledger-tax/tax/years';
+import { SOURCE_META, formatCurrency } from 'ledger-tax/tax/format';
 import {
   allowsNegativeAmount,
-  ORDINARY_SOURCES,
   PREFERENTIAL_SOURCES,
   type IncomeSource,
   type TaxInput,
   type TaxResult,
-} from '../tax/types';
+} from 'ledger-tax/tax/types';
 import { DeductionControl } from './DeductionControl';
+import { SHOWN_ORDINARY_SOURCES } from '../shownSources';
 
 interface IncomeFormProps {
   value: TaxInput;
@@ -166,7 +166,7 @@ export function IncomeForm({ value, onChange, capitalGains }: IncomeFormProps) {
 
       <fieldset className={FIELDSET}>
         <legend className={LEGEND}>Ordinary income (marginal rates)</legend>
-        {ORDINARY_SOURCES.map((f) => (
+        {SHOWN_ORDINARY_SOURCES.map((f) => (
           <MoneyField key={f} source={f} value={value[f]} onChange={(n) => set({ [f]: n })} />
         ))}
       </fieldset>

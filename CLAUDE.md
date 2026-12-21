@@ -23,7 +23,7 @@ npm run e2e            # Playwright smoke tests against the built site (CSP, no 
 npm run e2e:a11y       # Informational axe accessibility scan (findings do not block CI)
 ```
 
-Run a single test file: `npx vitest run src/tax/engine.test.ts`
+Run a single test file: `npx vitest run src/App.test.tsx`
 
 Before every commit, `npm run check` (format:check, lint, build, test) must pass. CI runs the same checks plus `e2e` and the informational `a11y` scan on pull requests, and the deploy workflow runs format, lint, and tests on pushes to `main`.
 
@@ -38,12 +38,11 @@ sibling directories next to this repo. Use the `EnterWorktree` tool to create th
 
 **Frontend-only SPA** — no backend, no API. All tax computation is pure client-side TypeScript. State persists to `localStorage` and URL hash only.
 
-Keep `src/tax/` pure (no React, no DOM, no side effects): `TaxInput` in, `TaxResult` out. The UI in `src/` and
+The tax engine and year tables come from `ledger-tax`, a git dependency pinned to a release tag. It is pure (no React, no DOM, no side effects): `TaxInput` in, `TaxResult` out. Change tax code or figures in that repo, tag a release, and bump the pin here. The UI in `src/` and
 `src/components/` never does tax math.
 
 Module map, the engine pipeline, and the PDF 1040 import design (year-first detection, id-by-year
-field map, label cross-checks) live in [ARCHITECTURE.md](ARCHITECTURE.md). Adding a new tax year: see
-`src/tax/years/README.md`.
+field map, label cross-checks) live in [ARCHITECTURE.md](ARCHITECTURE.md). Adding a new tax year: run the Tax year workflow or `npm run fetch-year` in ledger-tax (see "Add a tax year" in its [README](https://github.com/agrberg/ledger-tax#add-a-tax-year)), tag a release there, and bump the pin here.
 
 Styling comes from the shared `ledger-kit` package (git dependency; classes such as `.button`, `.field`, `.ledger-table`, `.popover`, `.dialog`) plus Tailwind utilities on its tokens. There is no shadcn and no `@/` path alias: use relative imports. The radix `Select`/`Popover` wrappers in `src/components/ui/` stay app-local. A general component the theme lacks goes into `ledger-kit`, not an app override.
 

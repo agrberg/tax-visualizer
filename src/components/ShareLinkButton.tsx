@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { shareHash } from '../shareLink';
-import type { TaxInput } from '../tax/types';
+import type { TaxInput } from 'ledger-tax/tax/types';
 
 /** Copies a shareable link that encodes the current inputs in the URL hash. */
 export function ShareLinkButton({ input }: { input: TaxInput }) {

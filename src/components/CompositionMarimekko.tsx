@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { blendBackground, compositionSegments, formatPercent } from '../tax/format';
-import type { TaxResult } from '../tax/types';
+import { blendBackground, compositionSegments, formatPercent } from 'ledger-tax/tax/format';
+import type { TaxResult } from 'ledger-tax/tax/types';
 import { CompositionTooltip, HoverTooltip } from './TowerParts';
 import { useTooltip } from './use-tooltip';
 

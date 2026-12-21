@@ -9,12 +9,12 @@ import { CapitalGainsTower } from './components/CapitalGainsTower';
 import { OverallBreakdown } from './components/OverallBreakdown';
 import { MarginalNextDollar } from './components/MarginalNextDollar';
 import { SurchargeIndicators } from './components/SurchargeIndicators';
-import { calculateTax } from './tax/calculate';
-import { DEFAULT_TAX_YEAR, taxTablesFor } from './tax/years';
+import { calculateTax } from 'ledger-tax/tax/calculate';
+import { DEFAULT_TAX_YEAR, taxTablesFor } from 'ledger-tax/tax/years';
 import { axisMaxFor } from './components/tower';
 import { loadInput, saveInput } from './storage';
 import { parseShareHash } from './shareLink';
-import type { TaxInput } from './tax/types';
+import type { TaxInput } from 'ledger-tax/tax/types';
 
 // A deliberately-tuned example so a first-time visitor lands on the tool's most
 // instructive state. With the 2026 single-filer tables, ordinary taxable income
@@ -27,13 +27,20 @@ import type { TaxInput } from './tax/types';
 const DEFAULT_INPUT: TaxInput = {
   filingStatus: 'single',
   taxYear: DEFAULT_TAX_YEAR,
+  // This app shows federal tax only, so the state, local and municipal fields stay empty.
+  state: null,
+  locality: null,
+  localRate: 0,
   wages: 40000,
   retirementIncome: 8000,
   interest: 2000,
+  treasuryInterest: 0,
   nonQualifiedDividends: 1000,
   shortTermGains: 2000,
   qualifiedDividends: 3000,
   longTermGains: 18000,
+  inStateMuniInterest: 0,
+  outOfStateMuniInterest: 0,
   deduction: null,
 };
 

@@ -1,5 +1,5 @@
-import { formatCurrency, formatRatePercent } from '../tax/format';
-import type { SurchargeResult } from '../tax/types';
+import { formatCurrency, formatRatePercent } from 'ledger-tax/tax/format';
+import type { SurchargeResult } from 'ledger-tax/tax/types';
 
 /** A labeled row in the calculation breakdown. */
 function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {

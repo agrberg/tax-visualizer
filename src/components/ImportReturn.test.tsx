@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ImportReturn } from './ImportReturn';
 import type { ParsedReturn } from '../import/parsedReturn';
-import { makeInput } from '../tax/testUtils';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 vi.mock('../import/parse1040', () => ({ parse1040: vi.fn() }));
 import { parse1040 } from '../import/parse1040';
@@ -65,6 +65,16 @@ describe('ImportReturn review flow', () => {
     expect(await screen.findByText('Review imported values')).toBeInTheDocument();
     expect(screen.getByText('from 1040 line 1z')).toBeInTheDocument();
     expect(screen.getByText(/Couldn.t detect the tax year/)).toBeInTheDocument();
+  });
+
+  it('counts the seven income figures a 1040 reports and lists no Treasury interest row', async () => {
+    mockParse.mockResolvedValueOnce(parsed({ fields: { wages: 120000 }, provenance: { wages: '1040 line 1z' } }));
+    render(<ImportReturn current={makeInput()} onApply={vi.fn()} />);
+    upload(pdf());
+
+    await screen.findByText('Review imported values');
+    expect(screen.getByText(/Found 1 of 7 income/)).toBeInTheDocument();
+    expect(screen.queryByText('Treasury interest')).not.toBeInTheDocument();
   });
 
   it('carries a capital loss through the review and Import with its sign intact', async () => {

@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { AXIS_HEADROOM, axisMaxFor, marginalOrdinaryIdx, ordinaryAxisMaxFor, nextOrdinaryBracket, tall } from './tower';
-import { calculateTax } from '../tax/calculate';
-import type { TaxInput } from '../tax/types';
-import { taxTablesFor } from '../tax/years';
+import { calculateTax } from 'ledger-tax/tax/calculate';
+import type { TaxInput } from 'ledger-tax/tax/types';
+import { taxTablesFor } from 'ledger-tax/tax/years';
 
 const { standardDeduction: STANDARD_DEDUCTION, ordinaryBrackets: ORDINARY_BRACKETS } = taxTablesFor(2026);
 
-import { makeInput } from '../tax/testUtils';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 // The tower specs default to an MFJ filer (wider brackets) rather than the shared default.
 const input = (overrides: Partial<TaxInput> = {}): TaxInput => makeInput({ filingStatus: 'mfj', ...overrides });

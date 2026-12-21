@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ScenarioManager } from './ScenarioManager';
-import { makeInput } from '../tax/testUtils';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 function renderManager() {
   const onSelectedNameChange = vi.fn();

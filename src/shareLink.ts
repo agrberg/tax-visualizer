@@ -1,6 +1,6 @@
-import { allowsNegativeAmount, coerceDeduction, type TaxInput } from './tax/types';
-import { isFilingStatus } from './tax/filingStatus';
-import { normalizeInput } from './tax/input';
+import { allowsNegativeAmount, coerceDeduction, type TaxInput } from 'ledger-tax/tax/types';
+import { isFilingStatus } from 'ledger-tax/tax/filingStatus';
+import { normalizeInput } from 'ledger-tax/tax/input';
 
 const SHARE_VERSION = '1';
 

@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { Modal } from './ui/modal';
 import { MoneyInput } from './MoneyInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
-import { SOURCE_META } from '../tax/format';
-import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from '../tax/filingStatus';
-import { AVAILABLE_YEARS, taxTablesFor } from '../tax/years';
-import { ALL_SOURCES, allowsNegativeAmount, type IncomeSource, type TaxInput } from '../tax/types';
+import { SOURCE_META } from 'ledger-tax/tax/format';
+import { FILING_STATUS_LABELS, FILING_STATUSES, isFilingStatus } from 'ledger-tax/tax/filingStatus';
+import { AVAILABLE_YEARS, taxTablesFor } from 'ledger-tax/tax/years';
+import { ALL_SOURCES, allowsNegativeAmount, type IncomeSource, type TaxInput } from 'ledger-tax/tax/types';
 import { parse1040 } from '../import/parse1040';
+import { SHOWN_SOURCES } from '../shownSources';
 import { mergeParsedInput, type ParsedReturn } from '../import/parsedReturn';
 import { DeductionControl } from './DeductionControl';
 
@@ -170,7 +171,7 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
                   Review imported values
                 </div>
                 <p className="text-xs text-ink-muted">
-                  Found {ALL_SOURCES.filter((s) => review.detected.has(s)).length} of {ALL_SOURCES.length} income
+                  Found {SHOWN_SOURCES.filter((s) => review.detected.has(s)).length} of {SHOWN_SOURCES.length} income
                   figures from your {review.draft.taxYear} return. Edit anything below, then apply.
                 </p>
               </div>
@@ -280,7 +281,7 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
               />
             </div>
 
-            {ALL_SOURCES.map((source) => {
+            {SHOWN_SOURCES.map((source) => {
               const detected = review.detected.has(source);
               return (
                 <ReviewMoneyField

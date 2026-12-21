@@ -1,5 +1,5 @@
-import type { TaxInput } from '../tax/types';
-import { normalizeInput } from '../tax/input';
+import type { TaxInput } from 'ledger-tax/tax/types';
+import { normalizeInput } from 'ledger-tax/tax/input';
 
 /**
  * The result of reading a filed return. `fields` holds whatever income values,

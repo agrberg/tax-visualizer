@@ -7,13 +7,14 @@ theme-choice persistence, plus reading a dropped Form 1040 PDF for import (see
 
 The design splits cleanly into two halves:
 
-- **`src/tax/`** — a pure, framework-free tax engine. No React, no DOM. Takes a
-  `TaxInput`, returns a `TaxResult`. Every module here is independently unit-tested.
+- **`ledger-tax`** (`src/tax/` in [agrberg/ledger-tax](https://github.com/agrberg/ledger-tax), a git dependency) — a pure, framework-free
+  tax engine. No React, no DOM. Takes a `TaxInput`, returns a `TaxResult`. Every module there is
+  independently unit-tested in that repository.
 - **`src/` + `src/components/`** — the React UI. Holds the input state, calls the
   engine, and renders the `TaxResult` as towers, indicators, and breakdowns.
 
 The seam between them is two plain data types: `TaxInput` in, `TaxResult` out
-(both in `src/tax/types.ts`). The UI never does tax math; the engine never
+(both in ledger-tax's `src/tax/types.ts`). The UI never does tax math; the engine never
 touches the DOM.
 
 ## System overview
@@ -38,7 +39,7 @@ flowchart TB
         end
     end
 
-    subgraph engine["Tax engine (src/tax/) — pure, no React"]
+    subgraph engine["Tax engine (ledger-tax) — pure, no React"]
         calc["calculateTax()"]
     end
 
@@ -96,7 +97,7 @@ flowchart LR
     attr["buildBreakdown()<br/>(attribution.ts)<br/>per-source tax + eff. rate"]
     result["TaxResult"]
 
-    tables[("tax/years/<br/>per-year tables (2019–2026)<br/>via taxTablesFor(taxYear)")]
+    tables[("tax/years/<br/>per-year tables (2019–2027)<br/>via taxTablesFor(taxYear)")]
 
     input --> ci
     ci -->|ClassifiedIncome| compute
@@ -124,7 +125,7 @@ flowchart LR
    data object with an ordinary bracket ladder, a deduction (the standard amount
    for the filing status, or a custom override), a
    preferential (0/15/20%) capital-gains ladder, and a list of surcharge rules —
-   all pulled from the selected year's tables (`src/tax/years/`, resolved by
+   all pulled from the selected year's tables (ledger-tax's `src/tax/years/`, resolved by
    `taxTablesFor(input.taxYear)`) for the given filing status.
 
 3. **`computeJurisdiction`** (`jurisdiction.ts`) — the core. Runs the classified
@@ -327,9 +328,11 @@ income into ordinary when there's no ladder already exists for that path.
 
 ## Module map
 
+Rows that start with `tax/` are files in ledger-tax's `src/tax/`.
+
 | Module                        | Responsibility                                                                                                                                                                                                                                                                                                              |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tax/years/2019…2026.ts`      | Per-year rate tables, deductions, thresholds (one `TaxYearTables` each)                                                                                                                                                                                                                                                     |
+| `tax/years/2019…2027.ts`      | Per-year rate tables, deductions, thresholds (one `TaxYearTables` each)                                                                                                                                                                                                                                                     |
 | `tax/years/index.ts`          | Year registry: `TAX_YEARS`, `AVAILABLE_YEARS`, `DEFAULT_TAX_YEAR`, `taxTablesFor`, `isSupportedTaxYear`                                                                                                                                                                                                                     |
 | `tax/filingStatus.ts`         | Filing-status labels, validity guard, canonical status list                                                                                                                                                                                                                                                                 |
 | `tax/types.ts`                | Shared types: `TaxInput`, `TaxResult`, `JurisdictionResult`, `TaxYearTables`, etc.                                                                                                                                                                                                                                          |
@@ -370,24 +373,25 @@ income into ordinary when there's no ladder already exists for that path.
   (`SiteHeader`, `PartHeader`, `Field`, `ThemeToggle`). Components use its classes and Tailwind
   utilities on its tokens (`text-ink-muted`, `bg-paper-raised`); there is no shadcn. The
   income-source colors (`--color-src-*`) live in `src/index.css` as light-dark pairs.
-- **Purity.** Everything under `src/tax/` is a pure function of its arguments —
+- **Purity.** Everything in ledger-tax's `src/tax/` is a pure function of its arguments —
   no globals, no clock, no randomness — which is what makes the unit tests
   (`*.test.ts`) exhaustive and fast.
 - **Data-driven rules.** Brackets, ladders, and surcharges are data, not
-  branching logic. Adding a tax year is a new file in `src/tax/years/`, registered
-  in `years/index.ts` (`AVAILABLE_YEARS`, which feeds the year picker, is derived from the registry) —
-  see [`src/tax/years/README.md`](src/tax/years/README.md) for the checklist, source
-  map, and a copy-paste template; adding a jurisdiction is a new `Jurisdiction` object.
+  branching logic. Adding a tax year happens in ledger-tax: its `npm run fetch-year` writes the year file,
+  registers it, and records the source of each figure, and `AVAILABLE_YEARS` (which feeds the year
+  picker) is derived from that registry. This app takes the year by bumping the pin. Adding a
+  jurisdiction is a new `Jurisdiction` object.
 - **One direction of dependency.** UI depends on the engine; the engine depends
-  on nothing in `src/components/`. Imports are relative paths; there is no path alias.
+  on nothing in `src/components/`. Imports within the app are relative paths; there is no path alias.
+- **Treasury interest has no field.** ledger-tax counts it apart from other interest so a state can exempt it. This app taxes federal income only, where it behaves exactly like interest, so `src/shownSources.ts` leaves it out of the form and the 1040 import review.
 - **Federal only.** No state tax, credits, phase-outs, or AMT — by design (see
   the disclaimer in `README.md`).
 - **`SIGNED_SOURCES` is the allowlist for income fields that may go negative.**
-  It lives in `src/tax/types.ts` and holds exactly the two capital-gains fields.
+  It lives in ledger-tax's `src/tax/types.ts` and holds exactly the two capital-gains fields.
   `IncomeForm`, `ImportReturn`, `shareLink`, and `storage` all ask it through
   `allowsNegativeAmount` rather than each deciding for themselves — every other
   income source stays at or above zero. A new signed field must
-  also be handled in `classifyIncome` (`src/tax/income.ts`), which clamps every
+  also be handled in `classifyIncome` (ledger-tax's `src/tax/income.ts`), which clamps every
   other field to zero with its own fixed list rather than asking this one.
 - **Extend an existing set rather than adding a parallel one.** When a new case
   is the same concept as an existing collection, widen that collection and its

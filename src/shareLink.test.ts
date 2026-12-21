@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { encodeInput, decodeInput, shareHash, parseShareHash } from './shareLink';
-import { makeInput } from './tax/testUtils';
-import { MAX_INPUT_AMOUNT } from './tax/input';
+import { makeInput } from 'ledger-tax/tax/testUtils';
+import { MAX_INPUT_AMOUNT } from 'ledger-tax/tax/input';
 
 const sample = makeInput({
   filingStatus: 'mfj',
@@ -61,13 +61,19 @@ describe('encodeInput / decodeInput', () => {
     expect(decodeInput('v=1&filing=single')).toEqual({
       filingStatus: 'single',
       taxYear: 2026,
+      state: null,
+      locality: null,
+      localRate: 0,
       wages: 0,
       retirementIncome: 0,
       interest: 0,
+      treasuryInterest: 0,
       nonQualifiedDividends: 0,
       shortTermGains: 0,
       qualifiedDividends: 0,
       longTermGains: 0,
+      inStateMuniInterest: 0,
+      outOfStateMuniInterest: 0,
       deduction: null,
     });
   });
