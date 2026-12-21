@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Field } from 'ledger-theme';
+import { Field } from 'ledger-kit';
 import { normalizeName, scenarioNames, type Scenarios } from '../scenarios';
 
 interface SavedScenariosProps {

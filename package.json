@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "ledger-theme": "git+https://github.com/agrberg/ledger-theme.git#v1.1.0",
+    "ledger-kit": "git+https://github.com/agrberg/ledger-kit.git#v2.0.0",
     "pdfjs-dist": "^6.1.200",
     "radix-ui": "^1.6.1",
     "react": "^19.3.1",

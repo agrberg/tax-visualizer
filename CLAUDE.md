@@ -45,7 +45,7 @@ Module map, the engine pipeline, and the PDF 1040 import design (year-first dete
 field map, label cross-checks) live in [ARCHITECTURE.md](ARCHITECTURE.md). Adding a new tax year: see
 `src/tax/years/README.md`.
 
-Styling comes from the shared `ledger-theme` package (git dependency; classes such as `.button`, `.field`, `.ledger-table`, `.popover`, `.dialog`) plus Tailwind utilities on its tokens. There is no shadcn and no `@/` path alias: use relative imports. The radix `Select`/`Popover` wrappers in `src/components/ui/` stay app-local. A general component the theme lacks goes into `ledger-theme`, not an app override.
+Styling comes from the shared `ledger-kit` package (git dependency; classes such as `.button`, `.field`, `.ledger-table`, `.popover`, `.dialog`) plus Tailwind utilities on its tokens. There is no shadcn and no `@/` path alias: use relative imports. The radix `Select`/`Popover` wrappers in `src/components/ui/` stay app-local. A general component the theme lacks goes into `ledger-kit`, not an app override.
 
 ### Persistence and sharing
 
@@ -114,7 +114,7 @@ Test files live alongside source files, not in a separate `__tests__/` directory
 - **Marginal rate display**: next-dollar cost broken down by income type
 - **Named scenarios**: save/load/rename/delete via localStorage
 - **Share links**: full input encoded in URL hash
-- **Theme**: light, dark, or system, chosen with the header toggle (`ledger-theme`)
+- **Theme**: light, dark, or system, chosen with the header toggle (`ledger-kit`)
 - **PDF 1040 import**: drag-drop to extract income fields from a filed return
 - **Tax years**: 2019–2026
 
@@ -123,3 +123,21 @@ Test files live alongside source files, not in a separate `__tests__/` directory
 - State income tax
 - Tax credits (EITC, child tax credit, etc.)
 - Phase-outs and AMT
+
+<!-- ledger-kit:start -->
+
+## Shared standards
+
+Managed by ledger-kit. Edit them in the ledger-kit repo, then run `npx ledger-kit sync` here.
+
+- Before you finish, run `npm run check` (format, lint, build, test). CI adds `npm run all` (check plus both Playwright suites).
+- The repository is public: use invented figures only, with no real names, pay, or tax figures in any file, commit message, or issue.
+- The site makes no network request, runs no analytics, and loads no CDN font. The build adds a strict Content-Security-Policy, and an end-to-end test fails on any outside request.
+- The Node version lives in `.tool-versions` and nowhere else. Docs do not name a version.
+- Prettier sets the style: single quotes, 120 columns.
+- Names carry the meaning. A comment explains a reason, never an action.
+- Tests sit beside the source and go through its public entry points. Do not add an export only for a test.
+- Shared styles and components change in ledger-kit, which is tagged. An app bumps its pin only when it needs the change.
+- A change that moves code updates `ARCHITECTURE.md` in the same pull request.
+
+<!-- ledger-kit:end -->

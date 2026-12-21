@@ -18,34 +18,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .tool-versions
-          cache: npm
-      - run: npm ci
-      # Format, lint, and tests gate the deploy (CI runs only on pull requests, so a direct push to
-      # main would otherwise skip them); build both type-checks and produces the artifact.
-      - run: npm run format:check
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
-        with:
-          path: dist
-
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
+    uses: agrberg/ledger-kit/.github/workflows/app-deploy.yml@v2
     permissions:
+      contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

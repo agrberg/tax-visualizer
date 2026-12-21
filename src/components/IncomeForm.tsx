@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { Field } from 'ledger-theme';
+import { Field } from 'ledger-kit';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { MoneyInput } from './MoneyInput';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
