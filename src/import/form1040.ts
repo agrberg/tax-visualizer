@@ -28,17 +28,18 @@ function pageContaining(rows: Row[], phrase: string): number | null {
 const FACE_TITLE = 'u.s. individual income tax return';
 const FACE_MARKERS = [FACE_TITLE, 'form 1040'] as const;
 
-// A page that begins a 1040 schedule, e.g. "SCHEDULE D (Form 1040)". The trailing "(Form 1040)" is what
+// A page that begins a 1040 schedule, e.g. "SCHEDULE D (Form 1040)" or, on 2019–2020 forms, "SCHEDULE D
+// (Form 1040 or 1040-SR)". The trailing "(Form 1040 …)" is what
 // distinguishes a real schedule header from the face's own line-label references to schedules (e.g.
 // line 12's "… (from Schedule A)"), which never carry it on the same row. Marks the end of the face
-// without assuming a fixed page count. https://regexper.com/#%2Fschedule%5Cs%2B%5Cw%2B%5Cs*%5C%28form%5Cs%2B1040%5C%29%2Fi
-const SCHEDULE_HEADER = /schedule\s+\w+\s*\(form\s+1040\)/i;
+// without assuming a fixed page count.
+const SCHEDULE_HEADER = /schedule\s+\w+\s*\(form\s+1040(?:\s+or\s+1040-sr)?\)/i;
 
-// The Schedule D page header, "SCHEDULE D (Form 1040)". Keyed off the form-identity header rather than
+// The Schedule D page header, "SCHEDULE D (Form 1040)" or "SCHEDULE D (Form 1040 or 1040-SR)". Keyed off the form-identity header rather than
 // the loose "Capital Gains and Losses" title, which a brokerage 1099-B supplement or the Schedule D
 // instructions page can also carry — matching the phrase could truncate extraction early or read the
-// gains from the wrong page. https://regexper.com/#%2Fschedule%5Cs%2Bd%5Cs*%5C%28form%5Cs%2B1040%5C%29%2Fi
-const SCHEDULE_D_HEADER = /schedule\s+d\s*\(form\s+1040\)/i;
+// gains from the wrong page.
+const SCHEDULE_D_HEADER = /schedule\s+d\s*\(form\s+1040(?:\s+or\s+1040-sr)?\)/i;
 
 const pageIsFace = (pageRows: Row[]): boolean => pageContaining(pageRows, FACE_TITLE) !== null;
 const pageStartsSchedule = (pageRows: Row[]): boolean => pageRows.some((row) => SCHEDULE_HEADER.test(row.text));

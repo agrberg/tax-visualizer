@@ -61,6 +61,23 @@ describe('Form1040.from', () => {
     expect(form.scheduleDAmountForId('15', ['7', '15'])).toBe(9000);
   });
 
+  it('finds a 2019–2020 Schedule D headed "(Form 1040 or 1040-SR)"', () => {
+    const form = Form1040.from([
+      ...faceHeader(),
+      ...line(3, 750, [
+        ['SCHEDULE D', 40],
+        ['(Form 1040 or 1040-SR)', 130],
+      ]),
+      ...line(3, 500, [
+        ['7', 40],
+        ['Net short-term gain or (loss)', 70],
+        ['7', 300],
+        ['4,000', 340],
+      ]),
+    ]);
+    expect(form.scheduleDAmountForId('7', ['7', '15'])).toBe(4000);
+  });
+
   it('reads no Schedule D amounts when the return carries none', () => {
     const form = Form1040.from([
       ...faceHeader(),
