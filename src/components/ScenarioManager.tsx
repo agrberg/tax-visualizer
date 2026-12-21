@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SavedScenarios } from './SavedScenarios';
-import { Modal } from './ui/modal';
+import { Modal } from 'ledger-kit';
 import { loadScenarios, saveScenarios } from '../storage';
 import { hasScenario, normalizeName, saveScenario, removeScenario, renameScenario, type Scenarios } from '../scenarios';
 import type { TaxInput } from 'ledger-tax/tax/types';
