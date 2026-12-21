@@ -195,3 +195,20 @@ describe('IncomeForm capital-gains netting note', () => {
     expect(screen.getByRole('note')).toHaveTextContent(/offset part of your gains/i);
   });
 });
+
+describe('IncomeForm help buttons', () => {
+  const wagesHint = /W-2 wages and self-employment income/;
+  const popover = { selector: '[data-slot="popover-content"]' };
+
+  it('opens a source hint from an icon button, not from a word', async () => {
+    render(<Harness onChange={vi.fn()} />);
+    const button = screen.getByRole('button', { name: 'About Wages / earned income' });
+    expect(button).toHaveClass('help-button');
+    expect(button).toHaveTextContent('');
+    expect(screen.queryByText('About')).toBeNull();
+    expect(screen.queryByText(wagesHint, popover)).toBeNull();
+
+    await userEvent.click(button);
+    expect(screen.getByText(wagesHint, popover)).toBeInTheDocument();
+  });
+});

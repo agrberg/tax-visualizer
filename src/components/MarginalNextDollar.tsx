@@ -100,13 +100,7 @@ export function MarginalNextDollar({ result }: { result: TaxResult }) {
                 {meta.label}
                 <Popover>
                   <PopoverTrigger asChild>
-                    <button
-                      type="button"
-                      className="help-term shrink-0 text-xs text-ink-muted"
-                      aria-label={`About ${meta.label}`}
-                    >
-                      About
-                    </button>
+                    <button type="button" className="help-button" aria-label={`About ${meta.label}`} />
                   </PopoverTrigger>
                   <PopoverContent className="max-w-60 text-xs">{meta.hint}</PopoverContent>
                 </Popover>
