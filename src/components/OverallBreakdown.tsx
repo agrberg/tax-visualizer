@@ -211,7 +211,9 @@ function Stat({
     <div className={`flex h-full flex-col border p-2 sm:p-3 ${tooltip ? 'cursor-pointer' : ''}`}>
       <div className="text-xs text-ink-muted">
         {label}
-        {tooltip && <span aria-hidden className="help-icon ml-1 size-3.5 align-middle text-ink-muted" />}
+        {tooltip && (
+          <span aria-hidden className="help-icon relative -top-px ml-1 size-3.5 align-middle text-ink-muted" />
+        )}
       </div>
       <div
         className={`mt-auto pt-1 ${emphasis ? 'text-lg font-bold sm:text-xl' : 'text-base font-semibold sm:text-lg'}`}
