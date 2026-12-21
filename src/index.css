@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import 'ledger-theme/theme.css';
+@import 'ledger-kit/theme.css';
 
 /* Source colors for the bars, towers and swatches: light-dark(light theme, dark theme). Each is
    at least 3:1 against both paper tones (src/sourceColors.test.ts), so a graphic stays visible. */

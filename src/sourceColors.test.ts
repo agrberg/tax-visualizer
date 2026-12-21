@@ -1,9 +1,9 @@
 /// <reference types="node" />
 import { describe, expect, test } from 'vitest';
-import { contrastRatio, parseTokens } from 'ledger-theme/contrast';
+import { contrastRatio, parseTokens } from 'ledger-kit/contrast';
 import { readFileSync } from 'node:fs';
 
-const tokensCss = readFileSync(new URL('../node_modules/ledger-theme/css/tokens.css', import.meta.url), 'utf8');
+const tokensCss = readFileSync(new URL('../node_modules/ledger-kit/css/tokens.css', import.meta.url), 'utf8');
 const indexCss = readFileSync(new URL('./index.css', import.meta.url), 'utf8');
 
 // https://agrberg.github.io/rubexper/#%2F--color-src-%28%5Ba-z%5D%2B%29%3A%5Cs%2Alight-dark%5C%28%28%23%5B0-9a-f%5D%7B6%7D%29%2C%5Cs%2A%28%23%5B0-9a-f%5D%7B6%7D%29%5C%29%2F

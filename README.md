@@ -30,7 +30,7 @@ with the OBBBA standard deductions. NIIT / Additional Medicare thresholds are st
 
 ## Stack
 
-Vite + React + TypeScript, Tailwind with the shared [`ledger-theme`](https://github.com/agrberg/ledger-theme)
+Vite + React + TypeScript, Tailwind with the shared [`ledger-kit`](https://github.com/agrberg/ledger-kit)
 paper-and-ink styling, Vitest, and Playwright. Static build — no backend. Inputs, saved
 scenarios, and the theme choice persist to `localStorage`.
 
@@ -90,8 +90,8 @@ Change it to `/` if you deploy to a custom domain or a `user.github.io` root.
   income/tax composition views, surcharge indicators, the overall breakdown, the share-link
   button, and the saved-scenarios panel.
 - `src/components/ui/` — the radix `Select` and `Popover` wrappers and the
-  native-`<dialog>` `Modal`, styled with `ledger-theme` classes.
-- `src/index.css` — imports Tailwind and `ledger-theme`, adds the per-theme
+  native-`<dialog>` `Modal`, styled with `ledger-kit` classes.
+- `src/index.css` — imports Tailwind and `ledger-kit`, adds the per-theme
   `--color-src-*` income-source colors (`src/sourceColors.test.ts` checks each is at
   least 3:1 on both paper tones) and the radix `Select` styling.
 - `src/scenarios.ts`, `src/storage.ts`, `src/shareLink.ts` — named input **scenarios**,

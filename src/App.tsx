@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PartHeader, SiteHeader, ThemeToggle } from 'ledger-theme';
+import { PartHeader, SiteHeader, ThemeToggle } from 'ledger-kit';
 import { IncomeForm } from './components/IncomeForm';
 import { ImportReturn } from './components/ImportReturn';
 import { ScenarioManager } from './components/ScenarioManager';

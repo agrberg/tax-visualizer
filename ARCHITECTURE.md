@@ -350,7 +350,7 @@ income into ordinary when there's no ladder already exists for that path.
 | main.tsx                      | Mounts `App` inside `ErrorBoundary`                                                                                                                                                                                                                                                                                         |
 | shareLink.ts                  | URL-hash codec: encode / decode a `TaxInput` as `#v=1&…` (the year rides as `y`)                                                                                                                                                                                                                                            |
 | `components/`                 | Form, visualizations, `ScenarioManager` (saved-scenarios panel and its dialogs), and `ShareLinkButton` (see overview diagram)                                                                                                                                                                                               |
-| `components/ui/`              | Radix `Select` and `Popover` wrappers and the native-`<dialog>` `Modal`, styled with `ledger-theme` classes                                                                                                                                                                                                                 |
+| `components/ui/`              | Radix `Select` and `Popover` wrappers and the native-`<dialog>` `Modal`, styled with `ledger-kit` classes                                                                                                                                                                                                                   |
 | `import/parse1040.ts`         | Composition root — dynamically loads `pdfText.ts`, builds the `Form1040`, and hands it to `ReturnExtractor.extract`                                                                                                                                                                                                         |
 | `import/pdfText.ts`           | Pulls positioned text items out of a PDF via `pdfjs-dist`; stops after a caller-supplied page predicate                                                                                                                                                                                                                     |
 | `import/rows.ts`              | Reconstruct form "rows" from positioned text (`groupRows`) + `parseAmount`                                                                                                                                                                                                                                                  |
@@ -365,7 +365,7 @@ income into ordinary when there's no ladder already exists for that path.
 
 ## Conventions & constraints
 
-- **Styling.** The shared [`ledger-theme`](https://github.com/agrberg/ledger-theme) package (git
+- **Styling.** The shared [`ledger-kit`](https://github.com/agrberg/ledger-kit) package (git
   dependency, pinned by tag) supplies the tokens, the CSS classes, and the layout components
   (`SiteHeader`, `PartHeader`, `Field`, `ThemeToggle`). Components use its classes and Tailwind
   utilities on its tokens (`text-ink-muted`, `bg-paper-raised`); there is no shadcn. The
