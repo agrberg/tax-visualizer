@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { clearStoredData, clearStoredInput, loadScenarios, saveScenarios } from './storage';
-import { saveScenario } from './scenarios';
+import { saveScenario } from 'ledger-kit';
+import { clearStoredData, clearStoredInput, scenarioStore } from './storage';
 import { makeInput } from 'ledger-tax/tax/testUtils';
 
 // Minimal in-memory localStorage for the node test env (no DOM by default).
@@ -72,8 +72,8 @@ describe('clearStoredInput', () => {
 describe('scenario names that collide with Object.prototype', () => {
   it.each(['__proto__', 'constructor', 'toString'])('round-trips a scenario named %s through storage', (name) => {
     stubLocalStorage();
-    saveScenarios(saveScenario({}, name, makeInput()));
-    expect(Object.keys(loadScenarios())).toEqual([name]);
+    scenarioStore.save(saveScenario({}, name, makeInput()));
+    expect(Object.keys(scenarioStore.load())).toEqual([name]);
     vi.unstubAllGlobals();
   });
 });

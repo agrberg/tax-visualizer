@@ -1,6 +1,6 @@
 import type { TaxInput } from 'ledger-tax/tax/types';
 import { normalizeInput } from 'ledger-tax/tax/input';
-import type { Scenarios } from './scenarios';
+import { localScenarioStore } from 'ledger-kit';
 
 const KEY = 'tax-visualizer:input:v1';
 const SCENARIOS_KEY = 'tax-visualizer:saved:v1';
@@ -22,27 +22,10 @@ export function saveInput(input: TaxInput): void {
   }
 }
 
-export function loadScenarios(): Scenarios {
-  try {
-    const raw = localStorage.getItem(SCENARIOS_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return {};
-    return Object.fromEntries(
-      Object.entries(parsed as Scenarios).map(([name, value]) => [name, normalizeInput(value)]),
-    );
-  } catch {
-    return {};
-  }
-}
-
-export function saveScenarios(scenarios: Scenarios): void {
-  try {
-    localStorage.setItem(SCENARIOS_KEY, JSON.stringify(scenarios));
-  } catch {
-    // ignore quota / privacy-mode errors
-  }
-}
+export const scenarioStore = localScenarioStore<TaxInput>({
+  key: SCENARIOS_KEY,
+  decode: (stored) => normalizeInput(stored as TaxInput),
+});
 
 /** Remove only the saved input, keeping named scenarios — the first recovery step for corrupted input. */
 export function clearStoredInput(): void {

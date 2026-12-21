@@ -48,8 +48,7 @@ Styling comes from the shared `ledger-kit` package (git dependency; classes such
 
 ### Persistence and sharing
 
-- `storage.ts` — `localStorage` load/save for `TaxInput` + named scenarios
-- `scenarios.ts` — Scenario CRUD (save, rename, remove, list)
+- `storage.ts` — `localStorage` load/save for `TaxInput`, and `scenarioStore` for named scenarios (the `ScenarioManager` UI and its save, rename, remove logic are in `ledger-kit`)
 - `shareLink.ts` — URL-hash codec for encoding input into a shareable link (`#v=1&...`)
 - `src/import/` — PDF 1040 import (bundled `pdfjs-dist`, lazily code-split, client-side only)
 
