@@ -95,8 +95,8 @@ Change it to `/` if you deploy to a custom domain or a `user.github.io` root.
 - `src/index.css` — imports Tailwind and `ledger-kit`, adds the per-theme
   `--color-src-*` income-source colors (`src/sourceColors.test.ts` checks each is at
   least 3:1 on both paper tones) and the radix `Select` styling.
-- `src/scenarios.ts`, `src/storage.ts`, `src/shareLink.ts` — named input **scenarios**,
-  their `localStorage` persistence, and the URL-hash share-link codec.
+- `src/storage.ts`, `src/shareLink.ts` — `localStorage` persistence for the input and for named
+  **scenarios** (the `ScenarioManager` UI comes from `ledger-kit`), and the URL-hash share-link codec.
 - `src/import/` — the Form 1040 PDF import pipeline (`parse1040.ts` entry point)
   and `src/components/ImportReturn.tsx`, the drop-zone + review-modal UI.
 - `e2e/` — Playwright smoke and axe tests, with a synthetic 1040 PDF generator.

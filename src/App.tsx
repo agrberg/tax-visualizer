@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PartHeader, SiteHeader, ThemeToggle } from 'ledger-kit';
+import { PartHeader, ScenarioManager, SiteHeader, ThemeToggle } from 'ledger-kit';
 import { IncomeForm } from './components/IncomeForm';
 import { ImportReturn } from './components/ImportReturn';
-import { ScenarioManager } from './components/ScenarioManager';
 import { ShareLinkButton } from './components/ShareLinkButton';
 import { OrdinaryTower } from './components/OrdinaryTower';
 import { CapitalGainsTower } from './components/CapitalGainsTower';
@@ -12,7 +11,7 @@ import { SurchargeIndicators } from './components/SurchargeIndicators';
 import { calculateTax } from 'ledger-tax/tax/calculate';
 import { DEFAULT_TAX_YEAR, taxTablesFor } from 'ledger-tax/tax/years';
 import { axisMaxFor } from './components/tower';
-import { loadInput, saveInput } from './storage';
+import { loadInput, saveInput, scenarioStore } from './storage';
 import { parseShareHash } from './shareLink';
 import type { TaxInput } from 'ledger-tax/tax/types';
 
@@ -98,7 +97,9 @@ function App() {
             </div>
             <div className="mt-6 border-t pt-4">
               <ScenarioManager
-                input={input}
+                current={input}
+                store={scenarioStore}
+                noun="inputs"
                 selectedName={selectedName}
                 onSelectedNameChange={setSelectedName}
                 onLoad={setInput}
