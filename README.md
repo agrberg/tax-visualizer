@@ -20,8 +20,8 @@ A frontend-only app that shows how income flows through US federal tax brackets:
   in the browser.
 - **Drag-and-drop import** of a filed Form 1040 PDF (2019–2025) to prefill income,
   filing status, tax year, and deduction — entirely client-side, with a review step
-  before anything is applied. 2026 import support follows once the IRS publishes
-  the 2026 Form 1040.
+  before anything is applied. 2026 import support follows once 2026 returns
+  can be filed, because the import is tested against real filed returns.
 - **Light, dark, or system theme**, from the shared paper-and-ink styling.
 
 Estimates for education, not tax advice. Federal only. Figures depend on the
