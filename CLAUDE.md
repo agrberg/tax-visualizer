@@ -25,7 +25,7 @@ npm run e2e:a11y       # Informational axe accessibility scan (findings do not b
 
 Run a single test file: `npx vitest run src/App.test.tsx`
 
-Before every commit, `npm run check` (format:check, lint, build, test) must pass. CI runs the same checks plus `e2e` and the informational `a11y` scan on pull requests, and the deploy workflow runs format, lint, and tests on pushes to `main`.
+Before every commit, `npm run check` (format:check, lint, build, test) must pass. CI runs the same checks plus `e2e` and the informational `a11y` scan on pull requests, and the deploy workflow runs `npm run check` before it publishes on pushes to `main`.
 
 The Node version is pinned in `.tool-versions`.
 
@@ -42,7 +42,7 @@ The tax engine and year tables come from `ledger-tax`, a git dependency pinned t
 `src/components/` never does tax math.
 
 Module map, the engine pipeline, and the PDF 1040 import design (year-first detection, id-by-year
-field map, label cross-checks) live in [ARCHITECTURE.md](ARCHITECTURE.md). Adding a new tax year: run the Tax year workflow or `npm run fetch-year` in ledger-tax (see "Add a tax year" in its [README](https://github.com/agrberg/ledger-tax#add-a-tax-year)), tag a release there, and bump the pin here.
+field map, label cross-checks) live in [ARCHITECTURE.md](ARCHITECTURE.md). Adding a new tax year: run `npm run fetch-year` in ledger-tax (see "Add a tax year" in its [README](https://github.com/agrberg/ledger-tax#add-a-tax-year)), tag a release there, and bump the pin here.
 
 Styling comes from the shared `ledger-kit` package (git dependency; classes such as `.button`, `.field`, `.ledger-table`, `.popover`, `.dialog`) plus Tailwind utilities on its tokens. There is no shadcn and no `@/` path alias: use relative imports. The radix `Select`/`Popover` wrappers in `src/components/ui/` stay app-local. A general component the theme lacks goes into `ledger-kit`, not an app override.
 
@@ -114,7 +114,7 @@ Test files live alongside source files, not in a separate `__tests__/` directory
 - **Share links**: full input encoded in URL hash
 - **Theme**: light, dark, or system, chosen with the header toggle (`ledger-kit`)
 - **PDF 1040 import**: drag-drop to extract income fields from a filed return
-- **Tax years**: 2019–2026
+- **Tax years**: 2019–2027
 
 ## Out of scope (by design)
 

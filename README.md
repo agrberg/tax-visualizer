@@ -2,7 +2,7 @@
 
 A frontend-only app that shows how income flows through US federal tax brackets:
 
-- Pick the **tax year** (2019–2026) — brackets, deductions, thresholds, and
+- Pick the **tax year** (2019–2027) — brackets, deductions, thresholds, and
   rates all switch to that year's figures.
 - Take the **standard deduction** for your filing status, or switch to
   **itemized** and enter your own amount.
