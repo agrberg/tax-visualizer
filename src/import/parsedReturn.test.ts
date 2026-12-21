@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { mergeParsedInput } from './parsedReturn';
-import type { TaxInput } from '../tax/types';
-import { makeInput } from '../tax/testUtils';
+import type { TaxInput } from 'ledger-tax/tax/types';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 const CURRENT = makeInput({ wages: 120000, interest: 2000, qualifiedDividends: 8000, longTermGains: 15000 });
 

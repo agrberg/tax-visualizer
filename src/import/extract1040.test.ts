@@ -496,16 +496,16 @@ describe('ReturnExtractor.extract', () => {
   });
 
   it('warns instead of setting an unsupported detected tax year', () => {
-    // 2027 is newer than the mapped layout window but has no tax tables yet, so it warns
-    // rather than being set (unlike 2019–2026, which the app now computes).
+    // 2028 is newer than the mapped layout window and has no tax tables, so it warns
+    // rather than being set (unlike 2019–2027, which the app computes).
     const items = line(1, 720, [
       ['Form', 60],
       ['1040', 90],
-      ['2027', 300],
+      ['2028', 300],
     ]);
     const { fields, warnings } = extract(items);
     expect(fields.taxYear).toBeUndefined();
-    expect(warnings.some((w) => w.includes('2027') && w.includes('supported'))).toBe(true);
+    expect(warnings.some((w) => w.includes('2028') && w.includes('supported'))).toBe(true);
   });
 
   it('combines the unsupported-year and older-than-mapped-layout warnings into one for a pre-2019 return', () => {
@@ -1247,13 +1247,13 @@ describe('ReturnExtractor.extract — map-driven reads', () => {
   });
 
   it('reads a future year by inheriting the latest mapped layout (no per-year entry needed)', () => {
-    // 2027 has no entry; newest-first resolution inherits 2025's ids (wages 1z, deduction 12e/p2).
+    // 2028 has no entry; newest-first resolution inherits 2025's ids (wages 1z, deduction 12e/p2).
     const items = [
       ...line(1, 760, [
         ['Form', 40],
         ['1040', 70],
         ['U.S. Individual Income Tax Return', 120],
-        ['2027', 400],
+        ['2028', 400],
       ]),
       ...line(1, 600, [
         ['1z', 40],
@@ -1263,7 +1263,7 @@ describe('ReturnExtractor.extract — map-driven reads', () => {
     ];
     const { fields, warnings } = extract(items);
     expect(fields.wages).toBe(80000);
-    // 2027 has no tax tables yet, so it isn't applied as the taxYear, but it's not "older" either.
+    // 2028 has no tax tables, so it isn't applied as the taxYear, but it's not "older" either.
     expect(warnings.some((w) => /older/i.test(w))).toBe(false);
   });
 });

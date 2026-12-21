@@ -8,7 +8,7 @@ import {
   scenarioNames,
   type Scenarios,
 } from './scenarios';
-import { makeInput as input } from './tax/testUtils';
+import { makeInput as input } from 'ledger-tax/tax/testUtils';
 
 describe('normalizeName', () => {
   it('trims surrounding whitespace', () => {

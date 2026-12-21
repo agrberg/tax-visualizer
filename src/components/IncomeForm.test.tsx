@@ -3,10 +3,10 @@ import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { IncomeForm } from './IncomeForm';
-import { AVAILABLE_YEARS } from '../tax/years';
-import { FILING_STATUS_LABELS } from '../tax/filingStatus';
-import type { TaxInput } from '../tax/types';
-import { makeInput } from '../tax/testUtils';
+import { AVAILABLE_YEARS } from 'ledger-tax/tax/years';
+import { FILING_STATUS_LABELS } from 'ledger-tax/tax/filingStatus';
+import type { TaxInput } from 'ledger-tax/tax/types';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 // A no-netting capital-gains summary for the CapitalNettingNote — net equals taxable, so
 // the note stays inactive. These IncomeForm tests exercise the money fields and selects,
@@ -70,6 +70,12 @@ describe('IncomeForm money fields', () => {
     ]) {
       expect(field(source)).toBeInTheDocument();
     }
+  });
+
+  it('shows no field for Treasury interest, which only a state tax would treat differently', () => {
+    render(<Harness onChange={vi.fn()} />);
+    expect(screen.queryByText('Treasury interest')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/treasury/i)).not.toBeInTheDocument();
   });
 
   it('renders a 0 value as an empty field (placeholder 0)', () => {

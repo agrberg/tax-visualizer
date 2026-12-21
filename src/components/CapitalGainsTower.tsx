@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { taxTablesFor } from '../tax/years';
-import { SOURCE_META, formatCurrency } from '../tax/format';
-import type { IncomeSource, TaxResult } from '../tax/types';
+import { taxTablesFor } from 'ledger-tax/tax/years';
+import { SOURCE_META, formatCurrency } from 'ledger-tax/tax/format';
+import type { IncomeSource, TaxResult } from 'ledger-tax/tax/types';
 import { pct, tall } from './tower';
 import {
   BracketBreakdown,

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { clearStoredData, clearStoredInput, loadScenarios, saveScenarios } from './storage';
 import { saveScenario } from './scenarios';
-import { makeInput } from './tax/testUtils';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 // Minimal in-memory localStorage for the node test env (no DOM by default).
 function stubLocalStorage() {

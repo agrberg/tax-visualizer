@@ -3,7 +3,7 @@
  * the 1040 face. Both are heuristic (checkbox glyphs and layouts vary), so the caller always asks
  * the user to confirm what these return.
  */
-import type { FilingStatus } from '../tax/types';
+import type { FilingStatus } from 'ledger-tax/tax/types';
 import type { Row, TextItem } from './rows';
 import { ilog } from './importLog';
 

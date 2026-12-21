@@ -1,5 +1,5 @@
-import type { TaxInput } from './tax/types';
-import { normalizeInput } from './tax/input';
+import type { TaxInput } from 'ledger-tax/tax/types';
+import { normalizeInput } from 'ledger-tax/tax/input';
 import type { Scenarios } from './scenarios';
 
 const KEY = 'tax-visualizer:input:v1';

@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @import 'ledger-kit/theme.css';
+/* Tailwind skips node_modules, and this file holds the bg-src-* class names the towers and legends use. */
+@source '../node_modules/ledger-tax/src/tax/format.ts';
 
 /* Source colors for the bars, towers and swatches: light-dark(light theme, dark theme). Each is
    at least 3:1 against both paper tones (src/sourceColors.test.ts), so a graphic stays visible. */

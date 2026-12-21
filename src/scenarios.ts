@@ -1,4 +1,4 @@
-import type { TaxInput } from './tax/types';
+import type { TaxInput } from 'ledger-tax/tax/types';
 
 export type Scenarios = Record<string, TaxInput>;
 

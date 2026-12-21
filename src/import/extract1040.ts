@@ -1,6 +1,6 @@
-import { ALL_SOURCES, coerceDeduction, type IncomeSource } from '../tax/types';
-import { isSupportedTaxYear, taxTablesFor } from '../tax/years';
-import { formatCurrency } from '../tax/format';
+import { ALL_SOURCES, coerceDeduction, type IncomeSource } from 'ledger-tax/tax/types';
+import { isSupportedTaxYear, taxTablesFor } from 'ledger-tax/tax/years';
+import { formatCurrency } from 'ledger-tax/tax/format';
 import type { ParsedReturn } from './parsedReturn';
 import { ilog, setImportStep } from './importLog';
 import { Form1040 } from './form1040';

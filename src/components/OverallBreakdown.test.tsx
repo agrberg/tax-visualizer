@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { OverallBreakdown } from './OverallBreakdown';
-import { calculateTax } from '../tax/calculate';
-import type { TaxInput } from '../tax/types';
-import { makeInput } from '../tax/testUtils';
+import { calculateTax } from 'ledger-tax/tax/calculate';
+import type { TaxInput } from 'ledger-tax/tax/types';
+import { makeInput } from 'ledger-tax/tax/testUtils';
 
 // OverallBreakdown renders the engine's output, so drive it with a real TaxResult.
 function renderBreakdown(taxInput: TaxInput) {

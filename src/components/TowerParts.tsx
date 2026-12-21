@@ -1,7 +1,7 @@
 import { type CSSProperties, type MouseEventHandler, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { blendBackground, formatCurrency, formatPercent } from '../tax/format';
-import type { BracketFill } from '../tax/types';
+import { blendBackground, formatCurrency, formatPercent } from 'ledger-tax/tax/format';
+import type { BracketFill } from 'ledger-tax/tax/types';
 import { TOWER_HEIGHT, pct } from './tower';
 
 /** A small color dot: solid for one color, diagonal stripes when a bucket blends two. */

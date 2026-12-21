@@ -3,7 +3,7 @@ import { SavedScenarios } from './SavedScenarios';
 import { Modal } from './ui/modal';
 import { loadScenarios, saveScenarios } from '../storage';
 import { hasScenario, normalizeName, saveScenario, removeScenario, renameScenario, type Scenarios } from '../scenarios';
-import type { TaxInput } from '../tax/types';
+import type { TaxInput } from 'ledger-tax/tax/types';
 
 /** A pending scenario action awaiting in-app confirmation (replaces window.confirm/prompt). */
 type ScenarioDialog =

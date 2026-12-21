@@ -1,8 +1,8 @@
 import { useId } from 'react';
 import { MoneyInput } from './MoneyInput';
-import { taxTablesFor } from '../tax/years';
-import { formatCurrency } from '../tax/format';
-import type { FilingStatus } from '../tax/types';
+import { taxTablesFor } from 'ledger-tax/tax/years';
+import { formatCurrency } from 'ledger-tax/tax/format';
+import type { FilingStatus } from 'ledger-tax/tax/types';
 
 interface DeductionControlProps {
   value: number | null;

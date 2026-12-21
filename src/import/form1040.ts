@@ -9,7 +9,7 @@
 import { groupRows, type Row, type TextItem } from './rows';
 import { Section, type LabelRead, type LabelSegment } from './section';
 import { detectFilingStatus, detectTaxYear } from './detect';
-import type { FilingStatus } from '../tax/types';
+import type { FilingStatus } from 'ledger-tax/tax/types';
 import { ilog } from './importLog';
 
 /** The page of the first row whose text contains `phrase`, or null. `phrase` must already be
