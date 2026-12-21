@@ -9,7 +9,7 @@
   "scripts": {
     "all": "npm run check && npm run e2e && npm run e2e:a11y",
     "build": "tsc -b && vite build",
-    "check": "npm run format:check && npm run lint && npm run build && npm test",
+    "check": "ledger-kit check && npm run format:check && npm run lint && npm run build && npm test",
     "dev": "vite",
     "e2e": "playwright test --grep-invert @a11y",
     "e2e:a11y": "playwright test --grep @a11y",
