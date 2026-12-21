@@ -135,7 +135,7 @@ export function OverallBreakdown({ result }: Props) {
         </tbody>
         {segments.length > 0 && (
           <tfoot>
-            <tr className="font-bold [&>*]:border-b-0 [&>*]:border-t-2 [&>*]:border-t-ink">
+            <tr>
               <td>Total</td>
               <td className="num">{formatCurrency(total)}</td>
               <td className="num">{formatCurrency(result.totalTax)}</td>
