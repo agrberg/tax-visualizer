@@ -99,7 +99,8 @@ Change it to `/` if you deploy to a custom domain or a `user.github.io` root.
   **scenarios** (the `ScenarioManager` UI comes from `ledger-kit`), and the URL-hash share-link codec.
 - `src/import/` — the Form 1040 PDF import pipeline (`parse1040.ts` entry point)
   and `src/components/ImportReturn.tsx`, the drop-zone + review-modal UI. `src/import/fixtures/` holds
-  demo 2019 and 2025 1040 PDFs that `src/import/fixtures.test.ts` parses through the real pdf.js.
+  demo 2019 and 2025 1040 PDFs that `src/import/fixtures.test.ts` parses through the real pdf.js and
+  that the import card links to, so visitors can download one and drop it back in.
 - `e2e/` — Playwright smoke and axe tests, with a synthetic 1040 PDF generator.
 
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the data flow and module map, with

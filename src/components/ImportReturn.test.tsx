@@ -34,6 +34,17 @@ function upload(file: File) {
 
 beforeEach(() => mockParse.mockReset());
 
+describe('ImportReturn demo returns', () => {
+  it('links each demo 1040 PDF, opening in a new tab', () => {
+    render(<ImportReturn current={makeInput()} onApply={vi.fn()} />);
+    for (const year of [2019, 2025]) {
+      const link = screen.getByRole('link', { name: `${year} demo 1040` });
+      expect(link.getAttribute('href')).toContain(`1040-${year}`);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
+  });
+});
+
 describe('ImportReturn file validation', () => {
   it('rejects a non-PDF without parsing', () => {
     render(<ImportReturn current={makeInput()} onApply={vi.fn()} />);
