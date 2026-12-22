@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { groupRows, parseAmount } from './rows';
+import { groupRows, mapPageItems, parseAmount } from './rows';
 import { item } from '../test/importFixtures';
 
 describe('parseAmount', () => {
@@ -34,6 +34,20 @@ describe('parseAmount', () => {
   it('returns null for a line-id-shaped token with a trailing letter (not an amount)', () => {
     expect(parseAmount('12e')).toBeNull();
     expect(parseAmount('5b')).toBeNull();
+  });
+});
+
+describe('mapPageItems', () => {
+  const raw = (str: string, x = 10, y = 20) => ({ str, transform: [1, 0, 0, 1, x, y], width: 5 });
+
+  it('trims and lower-cases text, keeps the raw string, and records position and page', () => {
+    expect(mapPageItems([raw(' Wages ', 36, 700)], 2)).toEqual([
+      { text: 'wages', originalText: ' Wages ', x: 36, y: 700, width: 5, page: 2 },
+    ]);
+  });
+
+  it('skips blank items and marked-content items without a string', () => {
+    expect(mapPageItems([raw('   '), { type: 'beginMarkedContent' }, null, raw('x')], 1)).toHaveLength(1);
   });
 });
 
