@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { Modal } from 'ledger-kit';
 import { MoneyInput } from './MoneyInput';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
@@ -10,8 +10,15 @@ import { parse1040 } from '../import/parse1040';
 import { SHOWN_SOURCES } from '../shownSources';
 import { mergeParsedInput, type ParsedReturn } from '../import/parsedReturn';
 import { DeductionControl } from './DeductionControl';
+import demo2019Url from '../import/fixtures/1040-2019.pdf?url';
+import demo2025Url from '../import/fixtures/1040-2025.pdf?url';
 
 const MAX_BYTES = 10 * 1024 * 1024;
+
+const DEMO_RETURNS = [
+  { year: 2025, url: demo2025Url },
+  { year: 2019, url: demo2019Url },
+];
 
 interface ImportReturnProps {
   current: TaxInput;
@@ -156,6 +163,22 @@ export function ImportReturn({ current, onApply }: ImportReturnProps) {
           Reads income figures only, in your browser — nothing is uploaded. You'll confirm the values before they're
           applied.
         </p>
+        <div className="text-xs text-ink-muted">
+          <p className="m-0">
+            Want to try it out? You can use our demo 1040s. Watch the network tab to see that all parsing is done in the
+            browser.
+          </p>
+          <p className="m-0">
+            {DEMO_RETURNS.map(({ year, url }, index) => (
+              <Fragment key={year}>
+                {index > 0 && ' • '}
+                <a href={url} target="_blank" rel="noopener" className="underline" aria-label={`${year} demo 1040`}>
+                  {year}
+                </a>
+              </Fragment>
+            ))}
+          </p>
+        </div>
       </div>
 
       <Modal
